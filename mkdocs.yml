@@ -7,10 +7,11 @@ copyright: "Rotman Finhub"
 
 # Repository
 repo_name: 'GitHub'
-repo_url: https://github.com/rotmanfinhub/deep-macrofin" target="_blank
+repo_url: https://github.com/rotmanfinhub/deep-macrofin
 
 theme:
   name: material
+  variant: classic
   # custom_dir: mkdocs-material/material
   palette:
     - scheme: default

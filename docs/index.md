@@ -57,7 +57,7 @@ pip install -e .
 
 
 #### Docs
-The documentation site is based on [mkdocs](https://www.mkdocs.org/) and [mkdocs-mateiral](https://squidfunk.github.io/mkdocs-material/).
+The documentation site is built with [Zensical](https://zensical.org/) from `mkdocs.yml`, using the classic theme.
 
 Layouts
 ```
@@ -69,7 +69,7 @@ docs/
 
 To see the site locally, run the following command:
 ```
-mkdocs serve
+zensical serve
 ```
 
 ## Cite Deep-MacroFin
