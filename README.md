@@ -7,7 +7,7 @@
 
 Deep-MacroFin is a comprehensive deep-learning framework designed to solve equilibrium economic models in continuous time. The library leverages deep learning to alleviate curse of dimensionality.
 
-**Documentation:** [mkdocs](https://rotmanfinhub.github.io/deep-macrofin)
+**Documentation:** [zensical (mkdocs)](https://rotmanfinhub.github.io/deep-macrofin)
 
 ## Start developing
 
@@ -55,7 +55,7 @@ Various examples using the library, with comparisons to DeepXDE and PyMacroFin a
 **Note**:  <a href="https://adriendavernas.com/pymacrofin/index.html" target="_blank">PyMacroFin</a> and <a href="https://github.com/lululxvi/deepxde/tree/master" target="_blank">DeepXDE</a> are used as benchmarks in several examples, but the associated packages are not included in this repo's `requirements.txt`. To run the comparisons properly, please install their packages respectively.
 
 ### Docs
-The documentation site is based on [mkdocs](https://www.mkdocs.org/) and [mkdocs-mateiral](https://squidfunk.github.io/mkdocs-material/).
+The documentation site is built with [Zensical](https://zensical.org/) from `mkdocs.yml`, using the classic theme.
 
 Layouts
 ```
@@ -67,7 +67,7 @@ docs/
 
 To see the site locally, run the following command:
 ```
-mkdocs serve
+zensical serve
 ```
 
 ### Cite Deep-MacroFin
