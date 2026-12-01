@@ -1,4 +1,6 @@
 
+
+
 <!doctype html>
 <html lang="en" class="no-js">
   <head>
@@ -15,6 +17,8 @@
         <link rel="canonical" href="https://rotmanfinhub.github.io/deep-macrofin/examples/macrofinance_models/log_utility/">
       
       
+      
+      
         <link rel="prev" href="../../pdes/diffusion/">
       
       
@@ -25,7 +29,7 @@
       
       
       <link rel="icon" href="../../../assets/images/favicon.png">
-      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.7">
+      <meta name="generator" content="zensical-0.1.4">
     
     
       
@@ -33,10 +37,16 @@
       
     
     
-      <link rel="stylesheet" href="../../../assets/stylesheets/main.ec1eaa64.min.css">
       
         
-        <link rel="stylesheet" href="../../../assets/stylesheets/palette.ab4e12ef.min.css">
+      
+      <link rel="stylesheet" href="../../../assets/stylesheets/classic/main.0006804e.min.css">
+      
+        
+          
+        
+        <link rel="stylesheet" href="../../../assets/stylesheets/classic/palette.813d4b3f.min.css">
+      
       
       
 
@@ -53,7 +63,7 @@
     
       <link rel="stylesheet" href="https://use.fontawesome.com/releases/v6.4.0/css/all.css">
     
-    <script>__md_scope=new URL("../../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    <script>__md_scope=new URL("../../..",location),__md_scope.pathname.endsWith("/")||(__md_scope=new URL(__md_scope.pathname+"/",location)),__md_hash=e=>[...e].reduce(((e,t)=>(e<<5)-e+t.charCodeAt(0)),0),__md_get=(e,t=localStorage,_=__md_scope)=>JSON.parse(t.getItem(_.pathname+"."+e)),__md_set=(e,t,_=localStorage,a=__md_scope)=>{try{_.setItem(a.pathname+"."+e,JSON.stringify(t))}catch(e){}},document.documentElement.setAttribute("data-platform",navigator.platform)</script>
     
       
 
@@ -74,14 +84,11 @@
     
     <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
     <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
-    <label class="md-overlay" for="__drawer"></label>
+    <label class="md-overlay" for="__drawer" aria-hidden="true"></label>
     <div data-md-component="skip">
-      
-        
-        <a href="#log-utility-problem" class="md-skip">
-          Skip to content
-        </a>
-      
+      <a href="#__skip" class="md-skip">
+        Skip to content
+      </a>
     </div>
     <div data-md-component="announce">
       
@@ -101,6 +108,7 @@
     <label class="md-header__button md-icon" for="__drawer">
       
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+      <span class="md-visually-hidden">Navigation</span>
     </label>
     <div class="md-header__title" data-md-component="header-title">
       <div class="md-header__ellipsis">
@@ -125,7 +133,7 @@
     
     
     
-    <input class="md-option" data-md-color-media="" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="Dark Mode"  type="radio" name="__palette" id="__palette_0">
+    <input class="md-option" data-md-color-media="None" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="Dark Mode"  type="radio" name="__palette" id="__palette_0">
     
       <label class="md-header__button md-icon" title="Dark Mode" for="__palette_1" hidden>
         <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M17 6H7c-3.31 0-6 2.69-6 6s2.69 6 6 6h10c3.31 0 6-2.69 6-6s-2.69-6-6-6m0 10H7c-2.21 0-4-1.79-4-4s1.79-4 4-4h10c2.21 0 4 1.79 4 4s-1.79 4-4 4M7 9c-1.66 0-3 1.34-3 3s1.34 3 3 3 3-1.34 3-3-1.34-3-3-3"/></svg>
@@ -135,7 +143,7 @@
     
     
     
-    <input class="md-option" data-md-color-media="" data-md-color-scheme="slate" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="Light Mode"  type="radio" name="__palette" id="__palette_1">
+    <input class="md-option" data-md-color-media="None" data-md-color-scheme="slate" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="Light Mode"  type="radio" name="__palette" id="__palette_1">
     
       <label class="md-header__button md-icon" title="Light Mode" for="__palette_0" hidden>
         <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M17 7H7a5 5 0 0 0-5 5 5 5 0 0 0 5 5h10a5 5 0 0 0 5-5 5 5 0 0 0-5-5m0 8a3 3 0 0 1-3-3 3 3 0 0 1 3-3 3 3 0 0 1 3 3 3 3 0 0 1-3 3"/></svg>
@@ -155,54 +163,28 @@
         <label class="md-header__button md-icon" for="__search">
           
           <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+          <span class="md-visually-hidden">Search</span>
         </label>
-        <div class="md-search" data-md-component="search" role="dialog">
-  <label class="md-search__overlay" for="__search"></label>
-  <div class="md-search__inner" role="search">
-    <form class="md-search__form" name="search">
-      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
-      <label class="md-search__icon md-icon" for="__search">
-        
-        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
-        
-        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
-      </label>
-      <nav class="md-search__options" aria-label="Search">
-        
-        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
-          
-          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
-        </button>
-      </nav>
-      
-    </form>
-    <div class="md-search__output">
-      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
-        <div class="md-search-result" data-md-component="search-result">
-          <div class="md-search-result__meta">
-            Initializing search
-          </div>
-          <ol class="md-search-result__list" role="presentation"></ol>
-        </div>
-      </div>
-    </div>
-  </div>
+        <div class="md-search" data-md-component="search" role="dialog" aria-label="Search">
+  <button type="button" class="md-search__button">
+    Search
+  </button>
 </div>
       
     
-    
-      <div class="md-header__source">
-        <a href="https://github.com/rotmanfinhub/deep-macrofin" target="_blank" title="Go to repository" class="md-source" data-md-component="source">
+    <div class="md-header__source">
+      
+        <a href="https://github.com/rotmanfinhub/deep-macrofin" title="Go to repository" class="md-source" data-md-component="source">
   <div class="md-source__icon md-icon">
     
-    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2026 Fonticons, Inc.--><path fill="currentColor" d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
   </div>
   <div class="md-source__repository">
     GitHub
   </div>
 </a>
-      </div>
-    
+      
+    </div>
   </nav>
   
 </header>
@@ -226,9 +208,6 @@
       <a href="../../.." class="md-tabs__link">
         
   
-  
-    
-  
   Home Page
 
       </a>
@@ -242,11 +221,13 @@
   
   
     
+      
+    
+    
     
       <li class="md-tabs__item">
         <a href="../../../api/models/" class="md-tabs__link">
           
-  
   
   API
 
@@ -262,11 +243,13 @@
   
   
     
+      
+    
+    
     
       <li class="md-tabs__item">
         <a href="../../../usage/" class="md-tabs__link">
           
-  
   
   Basic Usage
 
@@ -282,11 +265,13 @@
   
   
     
+      
+    
+    
     
       <li class="md-tabs__item">
         <a href="../../odes/basic_ode1/" class="md-tabs__link">
           
-  
   
   Basic Examples
 
@@ -304,11 +289,13 @@
   
   
     
+      
+    
+    
     
       <li class="md-tabs__item md-tabs__item--active">
-        <a href="./" class="md-tabs__link">
+        <a href="././" class="md-tabs__link">
           
-  
   
   Economic Problems
 
@@ -326,9 +313,6 @@
     <li class="md-tabs__item">
       <a href="../dynamic_programming/" class="md-tabs__link">
         
-  
-  
-    
   
   Basic Dynamic Programming
 
@@ -369,10 +353,10 @@
   </label>
   
     <div class="md-nav__source">
-      <a href="https://github.com/rotmanfinhub/deep-macrofin" target="_blank" title="Go to repository" class="md-source" data-md-component="source">
+      <a href="https://github.com/rotmanfinhub/deep-macrofin" title="Go to repository" class="md-source" data-md-component="source">
   <div class="md-source__icon md-icon">
     
-    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2026 Fonticons, Inc.--><path fill="currentColor" d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
   </div>
   <div class="md-source__repository">
     GitHub
@@ -396,8 +380,7 @@
   <span class="md-ellipsis">
     
   
-    Home Page
-  
+  Home Page
 
     
   </span>
@@ -439,8 +422,7 @@
   <span class="md-ellipsis">
     
   
-    API
-  
+  API
 
     
   </span>
@@ -450,19 +432,19 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_2">
-            <span class="md-nav__icon md-icon"></span>
-            
+        
+          <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_2">
+              <span class="md-nav__icon md-icon"></span>
+              
   
-    API
-  
+  API
 
-          </label>
-          <ul class="md-nav__list" data-md-scrollfix>
-            
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
               
                 
+                  
   
   
   
@@ -475,8 +457,7 @@
   <span class="md-ellipsis">
     
   
-    deep_macrofin.models
-  
+  deep_macrofin.models
 
     
   </span>
@@ -487,10 +468,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -503,8 +484,7 @@
   <span class="md-ellipsis">
     
   
-    deep_macrofin.evaluations
-  
+  deep_macrofin.evaluations
 
     
   </span>
@@ -515,10 +495,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -531,8 +511,7 @@
   <span class="md-ellipsis">
     
   
-    deep_macrofin.base_pde_model
-  
+  deep_macrofin.base_pde_model
 
     
   </span>
@@ -543,10 +522,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -559,8 +538,7 @@
   <span class="md-ellipsis">
     
   
-    deep_macrofin.pde_model
-  
+  deep_macrofin.pde_model
 
     
   </span>
@@ -571,10 +549,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -587,8 +565,7 @@
   <span class="md-ellipsis">
     
   
-    deep_macrofin.pde_model_time_step
-  
+  deep_macrofin.pde_model_time_step
 
     
   </span>
@@ -599,10 +576,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -615,8 +592,7 @@
   <span class="md-ellipsis">
     
   
-    deep_macrofin.utils
-  
+  deep_macrofin.utils
 
     
   </span>
@@ -627,10 +603,11 @@
     </li>
   
 
+                
               
-            
-          </ul>
-        </nav>
+            </ul>
+          </nav>
+        
       
     </li>
   
@@ -666,8 +643,7 @@
   <span class="md-ellipsis">
     
   
-    Basic Usage
-  
+  Basic Usage
 
     
   </span>
@@ -677,19 +653,19 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_3">
-            <span class="md-nav__icon md-icon"></span>
-            
+        
+          <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_3">
+              <span class="md-nav__icon md-icon"></span>
+              
   
-    Basic Usage
-  
+  Basic Usage
 
-          </label>
-          <ul class="md-nav__list" data-md-scrollfix>
-            
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
               
                 
+                  
   
   
   
@@ -702,8 +678,7 @@
   <span class="md-ellipsis">
     
   
-    General Usage
-  
+  General Usage
 
     
   </span>
@@ -714,10 +689,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -730,8 +705,7 @@
   <span class="md-ellipsis">
     
   
-    Time Stepping Scheme
-  
+  Time Stepping Scheme
 
     
   </span>
@@ -742,10 +716,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -758,8 +732,7 @@
   <span class="md-ellipsis">
     
   
-    Tips and Additional Considerations
-  
+  Tips and Additional Considerations
 
     
   </span>
@@ -770,10 +743,11 @@
     </li>
   
 
+                
               
-            
-          </ul>
-        </nav>
+            </ul>
+          </nav>
+        
       
     </li>
   
@@ -809,8 +783,7 @@
   <span class="md-ellipsis">
     
   
-    Basic Examples
-  
+  Basic Examples
 
     
   </span>
@@ -820,19 +793,19 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_4">
-            <span class="md-nav__icon md-icon"></span>
-            
+        
+          <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_4">
+              <span class="md-nav__icon md-icon"></span>
+              
   
-    Basic Examples
-  
+  Basic Examples
 
-          </label>
-          <ul class="md-nav__list" data-md-scrollfix>
-            
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
               
                 
+                  
   
   
   
@@ -845,8 +818,7 @@
   <span class="md-ellipsis">
     
   
-    A simple ODE
-  
+  A simple ODE
 
     
   </span>
@@ -857,10 +829,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -873,8 +845,7 @@
   <span class="md-ellipsis">
     
   
-    Yet another simple ODE
-  
+  Yet another simple ODE
 
     
   </span>
@@ -885,10 +856,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -901,8 +872,7 @@
   <span class="md-ellipsis">
     
   
-    Second-order ODE
-  
+  Second-order ODE
 
     
   </span>
@@ -913,10 +883,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -929,8 +899,7 @@
   <span class="md-ellipsis">
     
   
-    Cauchy-Euler Equation
-  
+  Cauchy-Euler Equation
 
     
   </span>
@@ -941,10 +910,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -957,8 +926,7 @@
   <span class="md-ellipsis">
     
   
-    Discontinuous Function Approximation
-  
+  Discontinuous Function Approximation
 
     
   </span>
@@ -969,10 +937,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -985,8 +953,7 @@
   <span class="md-ellipsis">
     
   
-    Predator-Prey Model
-  
+  Predator-Prey Model
 
     
   </span>
@@ -997,10 +964,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -1013,8 +980,7 @@
   <span class="md-ellipsis">
     
   
-    Laplace Equation Dirichlet Problem
-  
+  Laplace Equation Dirichlet Problem
 
     
   </span>
@@ -1025,10 +991,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -1041,8 +1007,7 @@
   <span class="md-ellipsis">
     
   
-    Time-dependent Heat Equation
-  
+  Time-dependent Heat Equation
 
     
   </span>
@@ -1053,10 +1018,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -1069,8 +1034,7 @@
   <span class="md-ellipsis">
     
   
-    Diffusion Equation
-  
+  Diffusion Equation
 
     
   </span>
@@ -1081,10 +1045,11 @@
     </li>
   
 
+                
               
-            
-          </ul>
-        </nav>
+            </ul>
+          </nav>
+        
       
     </li>
   
@@ -1125,8 +1090,7 @@
   <span class="md-ellipsis">
     
   
-    Economic Problems
-  
+  Economic Problems
 
     
   </span>
@@ -1136,19 +1100,19 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="true">
-          <label class="md-nav__title" for="__nav_5">
-            <span class="md-nav__icon md-icon"></span>
-            
+        
+          <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="true">
+            <label class="md-nav__title" for="__nav_5">
+              <span class="md-nav__icon md-icon"></span>
+              
   
-    Economic Problems
-  
+  Economic Problems
 
-          </label>
-          <ul class="md-nav__list" data-md-scrollfix>
-            
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
               
                 
+                  
   
   
     
@@ -1157,7 +1121,9 @@
   
     <li class="md-nav__item md-nav__item--active">
       
-      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+        <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
       
       
         
@@ -1170,8 +1136,7 @@
   <span class="md-ellipsis">
     
   
-    Log Utility
-  
+  Log Utility
 
     
   </span>
@@ -1181,15 +1146,14 @@
           <span class="md-nav__icon md-icon"></span>
         </label>
       
-      <a href="./" class="md-nav__link md-nav__link--active">
+      <a href="././" class="md-nav__link md-nav__link--active">
         
   
   
   <span class="md-ellipsis">
     
   
-    Log Utility
-  
+  Log Utility
 
     
   </span>
@@ -1200,7 +1164,8 @@
       
         
 
-<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+
+<nav class="md-nav md-nav--secondary" aria-label="On this page">
   
   
   
@@ -1209,16 +1174,16 @@
   
     <label class="md-nav__title" for="__toc">
       <span class="md-nav__icon md-icon"></span>
-      Table of contents
+      On this page
     </label>
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
   <a href="#problem-setup" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         Problem Setup
-      
+      </span>
     </span>
   </a>
   
@@ -1227,9 +1192,9 @@
         <li class="md-nav__item">
   <a href="#implementation" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         Implementation
-      
+      </span>
     </span>
   </a>
   
@@ -1238,9 +1203,9 @@
         <li class="md-nav__item">
   <a href="#implementation-split-and-merge" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         Implementation (Split and Merge)
-      
+      </span>
     </span>
   </a>
   
@@ -1253,10 +1218,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -1269,8 +1234,7 @@
   <span class="md-ellipsis">
     
   
-    1D Problem
-  
+  1D Problem
 
     
   </span>
@@ -1281,10 +1245,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -1297,8 +1261,7 @@
   <span class="md-ellipsis">
     
   
-    PyMacroFin 2D Problem
-  
+  PyMacroFin 2D Problem
 
     
   </span>
@@ -1309,10 +1272,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -1325,8 +1288,7 @@
   <span class="md-ellipsis">
     
   
-    Di Tella (2017)
-  
+  Di Tella (2017)
 
     
   </span>
@@ -1337,10 +1299,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -1353,8 +1315,7 @@
   <span class="md-ellipsis">
     
   
-    Bewley-Huggett-Aiyagari
-  
+  Bewley-Huggett-Aiyagari
 
     
   </span>
@@ -1365,10 +1326,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -1381,8 +1342,7 @@
   <span class="md-ellipsis">
     
   
-    Neoclassical Growth
-  
+  Neoclassical Growth
 
     
   </span>
@@ -1393,10 +1353,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -1409,8 +1369,7 @@
   <span class="md-ellipsis">
     
   
-    Basak-Cuoco and Gârleanu-Panageas
-  
+  Basak-Cuoco and Gârleanu-Panageas
 
     
   </span>
@@ -1421,10 +1380,11 @@
     </li>
   
 
+                
               
-            
-          </ul>
-        </nav>
+            </ul>
+          </nav>
+        
       
     </li>
   
@@ -1444,8 +1404,7 @@
   <span class="md-ellipsis">
     
   
-    Basic Dynamic Programming
-  
+  Basic Dynamic Programming
 
     
   </span>
@@ -1467,10 +1426,12 @@
               
               <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
                 <div class="md-sidebar__scrollwrap">
+                  
                   <div class="md-sidebar__inner">
                     
 
-<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+
+<nav class="md-nav md-nav--secondary" aria-label="On this page">
   
   
   
@@ -1479,16 +1440,16 @@
   
     <label class="md-nav__title" for="__toc">
       <span class="md-nav__icon md-icon"></span>
-      Table of contents
+      On this page
     </label>
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
   <a href="#problem-setup" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         Problem Setup
-      
+      </span>
     </span>
   </a>
   
@@ -1497,9 +1458,9 @@
         <li class="md-nav__item">
   <a href="#implementation" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         Implementation
-      
+      </span>
     </span>
   </a>
   
@@ -1508,9 +1469,9 @@
         <li class="md-nav__item">
   <a href="#implementation-split-and-merge" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         Implementation (Split and Merge)
-      
+      </span>
     </span>
   </a>
   
@@ -1528,9 +1489,9 @@
             <div class="md-content" data-md-component="content">
               
               <article class="md-content__inner md-typeset">
+                <a id="__skip" tabindex="-1"></a>
                 
                   
-
 
   
   
@@ -1569,27 +1530,27 @@
 <li>
 <p>Define latex variable mapping
 <div class="language-py highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="n">latex_var_mapping</span> <span class="o">=</span> <span class="p">{</span>
-</span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a>    <span class="sa">r</span><span class="s2">&quot;\sigma_t^q&quot;</span><span class="p">:</span> <span class="s2">&quot;sigq&quot;</span><span class="p">,</span>
-</span><span id="__span-1-3"><a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a>    <span class="sa">r</span><span class="s2">&quot;\sigma_t^\theta&quot;</span><span class="p">:</span> <span class="s2">&quot;sigtheta&quot;</span><span class="p">,</span>
-</span><span id="__span-1-4"><a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a>    <span class="sa">r</span><span class="s2">&quot;\sigma_t^\eta&quot;</span><span class="p">:</span> <span class="s2">&quot;sige&quot;</span><span class="p">,</span>
-</span><span id="__span-1-5"><a id="__codelineno-1-5" name="__codelineno-1-5" href="#__codelineno-1-5"></a>    <span class="sa">r</span><span class="s2">&quot;\mu_t^\eta&quot;</span><span class="p">:</span> <span class="s2">&quot;mue&quot;</span><span class="p">,</span>
-</span><span id="__span-1-6"><a id="__codelineno-1-6" name="__codelineno-1-6" href="#__codelineno-1-6"></a>    <span class="sa">r</span><span class="s2">&quot;\mu_t^q&quot;</span><span class="p">:</span> <span class="s2">&quot;muq&quot;</span><span class="p">,</span>
-</span><span id="__span-1-7"><a id="__codelineno-1-7" name="__codelineno-1-7" href="#__codelineno-1-7"></a>    <span class="sa">r</span><span class="s2">&quot;\mu_t^\theta&quot;</span><span class="p">:</span> <span class="s2">&quot;mutheta&quot;</span><span class="p">,</span>
+</span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a>    <span class="sa">r</span><span class="s2">"\sigma_t^q"</span><span class="p">:</span> <span class="s2">"sigq"</span><span class="p">,</span>
+</span><span id="__span-1-3"><a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a>    <span class="sa">r</span><span class="s2">"\sigma_t^\theta"</span><span class="p">:</span> <span class="s2">"sigtheta"</span><span class="p">,</span>
+</span><span id="__span-1-4"><a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a>    <span class="sa">r</span><span class="s2">"\sigma_t^\eta"</span><span class="p">:</span> <span class="s2">"sige"</span><span class="p">,</span>
+</span><span id="__span-1-5"><a id="__codelineno-1-5" name="__codelineno-1-5" href="#__codelineno-1-5"></a>    <span class="sa">r</span><span class="s2">"\mu_t^\eta"</span><span class="p">:</span> <span class="s2">"mue"</span><span class="p">,</span>
+</span><span id="__span-1-6"><a id="__codelineno-1-6" name="__codelineno-1-6" href="#__codelineno-1-6"></a>    <span class="sa">r</span><span class="s2">"\mu_t^q"</span><span class="p">:</span> <span class="s2">"muq"</span><span class="p">,</span>
+</span><span id="__span-1-7"><a id="__codelineno-1-7" name="__codelineno-1-7" href="#__codelineno-1-7"></a>    <span class="sa">r</span><span class="s2">"\mu_t^\theta"</span><span class="p">:</span> <span class="s2">"mutheta"</span><span class="p">,</span>
 </span><span id="__span-1-8"><a id="__codelineno-1-8" name="__codelineno-1-8" href="#__codelineno-1-8"></a>
 </span><span id="__span-1-9"><a id="__codelineno-1-9" name="__codelineno-1-9" href="#__codelineno-1-9"></a>
-</span><span id="__span-1-10"><a id="__codelineno-1-10" name="__codelineno-1-10" href="#__codelineno-1-10"></a>    <span class="sa">r</span><span class="s2">&quot;\rho&quot;</span><span class="p">:</span> <span class="s2">&quot;rho&quot;</span><span class="p">,</span>
-</span><span id="__span-1-11"><a id="__codelineno-1-11" name="__codelineno-1-11" href="#__codelineno-1-11"></a>    <span class="sa">r</span><span class="s2">&quot;\underline</span><span class="si">{a}</span><span class="s2">&quot;</span><span class="p">:</span> <span class="s2">&quot;ah&quot;</span><span class="p">,</span>
-</span><span id="__span-1-12"><a id="__codelineno-1-12" name="__codelineno-1-12" href="#__codelineno-1-12"></a>    <span class="sa">r</span><span class="s2">&quot;\underline{\delta}&quot;</span><span class="p">:</span> <span class="s2">&quot;deltah&quot;</span><span class="p">,</span>
-</span><span id="__span-1-13"><a id="__codelineno-1-13" name="__codelineno-1-13" href="#__codelineno-1-13"></a>    <span class="sa">r</span><span class="s2">&quot;\delta&quot;</span><span class="p">:</span> <span class="s2">&quot;deltae&quot;</span><span class="p">,</span>
-</span><span id="__span-1-14"><a id="__codelineno-1-14" name="__codelineno-1-14" href="#__codelineno-1-14"></a>    <span class="sa">r</span><span class="s2">&quot;\sigma&quot;</span><span class="p">:</span> <span class="s2">&quot;sig&quot;</span><span class="p">,</span>
-</span><span id="__span-1-15"><a id="__codelineno-1-15" name="__codelineno-1-15" href="#__codelineno-1-15"></a>    <span class="sa">r</span><span class="s2">&quot;\kappa&quot;</span><span class="p">:</span> <span class="s2">&quot;kappa&quot;</span><span class="p">,</span>
+</span><span id="__span-1-10"><a id="__codelineno-1-10" name="__codelineno-1-10" href="#__codelineno-1-10"></a>    <span class="sa">r</span><span class="s2">"\rho"</span><span class="p">:</span> <span class="s2">"rho"</span><span class="p">,</span>
+</span><span id="__span-1-11"><a id="__codelineno-1-11" name="__codelineno-1-11" href="#__codelineno-1-11"></a>    <span class="sa">r</span><span class="s2">"\underline</span><span class="si">{a}</span><span class="s2">"</span><span class="p">:</span> <span class="s2">"ah"</span><span class="p">,</span>
+</span><span id="__span-1-12"><a id="__codelineno-1-12" name="__codelineno-1-12" href="#__codelineno-1-12"></a>    <span class="sa">r</span><span class="s2">"\underline{\delta}"</span><span class="p">:</span> <span class="s2">"deltah"</span><span class="p">,</span>
+</span><span id="__span-1-13"><a id="__codelineno-1-13" name="__codelineno-1-13" href="#__codelineno-1-13"></a>    <span class="sa">r</span><span class="s2">"\delta"</span><span class="p">:</span> <span class="s2">"deltae"</span><span class="p">,</span>
+</span><span id="__span-1-14"><a id="__codelineno-1-14" name="__codelineno-1-14" href="#__codelineno-1-14"></a>    <span class="sa">r</span><span class="s2">"\sigma"</span><span class="p">:</span> <span class="s2">"sig"</span><span class="p">,</span>
+</span><span id="__span-1-15"><a id="__codelineno-1-15" name="__codelineno-1-15" href="#__codelineno-1-15"></a>    <span class="sa">r</span><span class="s2">"\kappa"</span><span class="p">:</span> <span class="s2">"kappa"</span><span class="p">,</span>
 </span><span id="__span-1-16"><a id="__codelineno-1-16" name="__codelineno-1-16" href="#__codelineno-1-16"></a>
-</span><span id="__span-1-17"><a id="__codelineno-1-17" name="__codelineno-1-17" href="#__codelineno-1-17"></a>    <span class="sa">r</span><span class="s2">&quot;\eta&quot;</span><span class="p">:</span> <span class="s2">&quot;e&quot;</span><span class="p">,</span>
+</span><span id="__span-1-17"><a id="__codelineno-1-17" name="__codelineno-1-17" href="#__codelineno-1-17"></a>    <span class="sa">r</span><span class="s2">"\eta"</span><span class="p">:</span> <span class="s2">"e"</span><span class="p">,</span>
 </span><span id="__span-1-18"><a id="__codelineno-1-18" name="__codelineno-1-18" href="#__codelineno-1-18"></a>
-</span><span id="__span-1-19"><a id="__codelineno-1-19" name="__codelineno-1-19" href="#__codelineno-1-19"></a>    <span class="sa">r</span><span class="s2">&quot;\theta&quot;</span><span class="p">:</span> <span class="s2">&quot;theta&quot;</span><span class="p">,</span>
-</span><span id="__span-1-20"><a id="__codelineno-1-20" name="__codelineno-1-20" href="#__codelineno-1-20"></a>    <span class="sa">r</span><span class="s2">&quot;\psi&quot;</span><span class="p">:</span> <span class="s2">&quot;psi&quot;</span><span class="p">,</span>
-</span><span id="__span-1-21"><a id="__codelineno-1-21" name="__codelineno-1-21" href="#__codelineno-1-21"></a>    <span class="sa">r</span><span class="s2">&quot;\iota&quot;</span><span class="p">:</span> <span class="s2">&quot;iota&quot;</span><span class="p">,</span>
-</span><span id="__span-1-22"><a id="__codelineno-1-22" name="__codelineno-1-22" href="#__codelineno-1-22"></a>    <span class="sa">r</span><span class="s2">&quot;\Phi&quot;</span><span class="p">:</span> <span class="s2">&quot;phi&quot;</span><span class="p">,</span>
+</span><span id="__span-1-19"><a id="__codelineno-1-19" name="__codelineno-1-19" href="#__codelineno-1-19"></a>    <span class="sa">r</span><span class="s2">"\theta"</span><span class="p">:</span> <span class="s2">"theta"</span><span class="p">,</span>
+</span><span id="__span-1-20"><a id="__codelineno-1-20" name="__codelineno-1-20" href="#__codelineno-1-20"></a>    <span class="sa">r</span><span class="s2">"\psi"</span><span class="p">:</span> <span class="s2">"psi"</span><span class="p">,</span>
+</span><span id="__span-1-21"><a id="__codelineno-1-21" name="__codelineno-1-21" href="#__codelineno-1-21"></a>    <span class="sa">r</span><span class="s2">"\iota"</span><span class="p">:</span> <span class="s2">"iota"</span><span class="p">,</span>
+</span><span id="__span-1-22"><a id="__codelineno-1-22" name="__codelineno-1-22" href="#__codelineno-1-22"></a>    <span class="sa">r</span><span class="s2">"\Phi"</span><span class="p">:</span> <span class="s2">"phi"</span><span class="p">,</span>
 </span><span id="__span-1-23"><a id="__codelineno-1-23" name="__codelineno-1-23" href="#__codelineno-1-23"></a>
 </span><span id="__span-1-24"><a id="__codelineno-1-24" name="__codelineno-1-24" href="#__codelineno-1-24"></a><span class="p">}</span>
 </span></code></pre></div></p>
@@ -1597,65 +1558,65 @@
 <li>
 <p>Define the problem. We use ReLU as activation function, due to the discontinuity in the first order derivative. Also, we apply a fixed grid sampling method.
 <div class="language-py highlight"><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="n">set_seeds</span><span class="p">(</span><span class="mi">0</span><span class="p">)</span>
-</span><span id="__span-2-2"><a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a><span class="n">pde_model</span> <span class="o">=</span> <span class="n">PDEModel</span><span class="p">(</span><span class="s2">&quot;BruSan14_log_utility&quot;</span><span class="p">,</span> <span class="p">{</span><span class="s2">&quot;sampling_method&quot;</span><span class="p">:</span> <span class="n">SamplingMethod</span><span class="o">.</span><span class="n">FixedGrid</span><span class="p">,</span> <span class="s2">&quot;batch_size&quot;</span><span class="p">:</span> <span class="mi">200</span><span class="p">,</span>
-</span><span id="__span-2-3"><a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a>    <span class="s2">&quot;num_epochs&quot;</span><span class="p">:</span> <span class="mi">10000</span><span class="p">,</span> <span class="s2">&quot;loss_log_interval&quot;</span><span class="p">:</span> <span class="mi">100</span><span class="p">,</span> <span class="s2">&quot;optimizer_type&quot;</span><span class="p">:</span> <span class="n">OptimizerType</span><span class="o">.</span><span class="n">Adam</span><span class="p">},</span> <span class="n">latex_var_mapping</span><span class="o">=</span><span class="n">latex_var_mapping</span><span class="p">)</span>
-</span><span id="__span-2-4"><a id="__codelineno-2-4" name="__codelineno-2-4" href="#__codelineno-2-4"></a><span class="n">pde_model</span><span class="o">.</span><span class="n">set_state</span><span class="p">([</span><span class="s2">&quot;e&quot;</span><span class="p">],</span> <span class="p">{</span><span class="s2">&quot;e&quot;</span><span class="p">:</span> <span class="p">[</span><span class="mf">0.01</span><span class="p">,</span> <span class="mf">0.99</span><span class="p">]})</span>
-</span><span id="__span-2-5"><a id="__codelineno-2-5" name="__codelineno-2-5" href="#__codelineno-2-5"></a><span class="n">pde_model</span><span class="o">.</span><span class="n">add_endogs</span><span class="p">([</span><span class="s2">&quot;q&quot;</span><span class="p">,</span> <span class="s2">&quot;psi&quot;</span><span class="p">],</span> <span class="n">configs</span><span class="o">=</span><span class="p">{</span>
-</span><span id="__span-2-6"><a id="__codelineno-2-6" name="__codelineno-2-6" href="#__codelineno-2-6"></a>    <span class="s2">&quot;q&quot;</span><span class="p">:</span> <span class="p">{</span>
-</span><span id="__span-2-7"><a id="__codelineno-2-7" name="__codelineno-2-7" href="#__codelineno-2-7"></a>        <span class="s2">&quot;positive&quot;</span><span class="p">:</span> <span class="kc">True</span><span class="p">,</span>
-</span><span id="__span-2-8"><a id="__codelineno-2-8" name="__codelineno-2-8" href="#__codelineno-2-8"></a>        <span class="s2">&quot;hidden_units&quot;</span><span class="p">:</span> <span class="p">[</span><span class="mi">50</span><span class="p">,</span> <span class="mi">50</span><span class="p">],</span> 
-</span><span id="__span-2-9"><a id="__codelineno-2-9" name="__codelineno-2-9" href="#__codelineno-2-9"></a>        <span class="s2">&quot;activation_type&quot;</span><span class="p">:</span> <span class="n">ActivationType</span><span class="o">.</span><span class="n">ReLU</span><span class="p">,</span>
+</span><span id="__span-2-2"><a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a><span class="n">pde_model</span> <span class="o">=</span> <span class="n">PDEModel</span><span class="p">(</span><span class="s2">"BruSan14_log_utility"</span><span class="p">,</span> <span class="p">{</span><span class="s2">"sampling_method"</span><span class="p">:</span> <span class="n">SamplingMethod</span><span class="o">.</span><span class="n">FixedGrid</span><span class="p">,</span> <span class="s2">"batch_size"</span><span class="p">:</span> <span class="mi">200</span><span class="p">,</span>
+</span><span id="__span-2-3"><a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a>    <span class="s2">"num_epochs"</span><span class="p">:</span> <span class="mi">10000</span><span class="p">,</span> <span class="s2">"loss_log_interval"</span><span class="p">:</span> <span class="mi">100</span><span class="p">,</span> <span class="s2">"optimizer_type"</span><span class="p">:</span> <span class="n">OptimizerType</span><span class="o">.</span><span class="n">Adam</span><span class="p">},</span> <span class="n">latex_var_mapping</span><span class="o">=</span><span class="n">latex_var_mapping</span><span class="p">)</span>
+</span><span id="__span-2-4"><a id="__codelineno-2-4" name="__codelineno-2-4" href="#__codelineno-2-4"></a><span class="n">pde_model</span><span class="o">.</span><span class="n">set_state</span><span class="p">([</span><span class="s2">"e"</span><span class="p">],</span> <span class="p">{</span><span class="s2">"e"</span><span class="p">:</span> <span class="p">[</span><span class="mf">0.01</span><span class="p">,</span> <span class="mf">0.99</span><span class="p">]})</span>
+</span><span id="__span-2-5"><a id="__codelineno-2-5" name="__codelineno-2-5" href="#__codelineno-2-5"></a><span class="n">pde_model</span><span class="o">.</span><span class="n">add_endogs</span><span class="p">([</span><span class="s2">"q"</span><span class="p">,</span> <span class="s2">"psi"</span><span class="p">],</span> <span class="n">configs</span><span class="o">=</span><span class="p">{</span>
+</span><span id="__span-2-6"><a id="__codelineno-2-6" name="__codelineno-2-6" href="#__codelineno-2-6"></a>    <span class="s2">"q"</span><span class="p">:</span> <span class="p">{</span>
+</span><span id="__span-2-7"><a id="__codelineno-2-7" name="__codelineno-2-7" href="#__codelineno-2-7"></a>        <span class="s2">"positive"</span><span class="p">:</span> <span class="kc">True</span><span class="p">,</span>
+</span><span id="__span-2-8"><a id="__codelineno-2-8" name="__codelineno-2-8" href="#__codelineno-2-8"></a>        <span class="s2">"hidden_units"</span><span class="p">:</span> <span class="p">[</span><span class="mi">50</span><span class="p">,</span> <span class="mi">50</span><span class="p">],</span> 
+</span><span id="__span-2-9"><a id="__codelineno-2-9" name="__codelineno-2-9" href="#__codelineno-2-9"></a>        <span class="s2">"activation_type"</span><span class="p">:</span> <span class="n">ActivationType</span><span class="o">.</span><span class="n">ReLU</span><span class="p">,</span>
 </span><span id="__span-2-10"><a id="__codelineno-2-10" name="__codelineno-2-10" href="#__codelineno-2-10"></a>    <span class="p">},</span>
-</span><span id="__span-2-11"><a id="__codelineno-2-11" name="__codelineno-2-11" href="#__codelineno-2-11"></a>    <span class="s2">&quot;psi&quot;</span><span class="p">:</span> <span class="p">{</span>
-</span><span id="__span-2-12"><a id="__codelineno-2-12" name="__codelineno-2-12" href="#__codelineno-2-12"></a>        <span class="s2">&quot;positive&quot;</span><span class="p">:</span> <span class="kc">True</span><span class="p">,</span> 
-</span><span id="__span-2-13"><a id="__codelineno-2-13" name="__codelineno-2-13" href="#__codelineno-2-13"></a>        <span class="s2">&quot;hidden_units&quot;</span><span class="p">:</span> <span class="p">[</span><span class="mi">50</span><span class="p">,</span> <span class="mi">50</span><span class="p">],</span> 
-</span><span id="__span-2-14"><a id="__codelineno-2-14" name="__codelineno-2-14" href="#__codelineno-2-14"></a>        <span class="s2">&quot;activation_type&quot;</span><span class="p">:</span> <span class="n">ActivationType</span><span class="o">.</span><span class="n">ReLU</span><span class="p">,</span>
+</span><span id="__span-2-11"><a id="__codelineno-2-11" name="__codelineno-2-11" href="#__codelineno-2-11"></a>    <span class="s2">"psi"</span><span class="p">:</span> <span class="p">{</span>
+</span><span id="__span-2-12"><a id="__codelineno-2-12" name="__codelineno-2-12" href="#__codelineno-2-12"></a>        <span class="s2">"positive"</span><span class="p">:</span> <span class="kc">True</span><span class="p">,</span> 
+</span><span id="__span-2-13"><a id="__codelineno-2-13" name="__codelineno-2-13" href="#__codelineno-2-13"></a>        <span class="s2">"hidden_units"</span><span class="p">:</span> <span class="p">[</span><span class="mi">50</span><span class="p">,</span> <span class="mi">50</span><span class="p">],</span> 
+</span><span id="__span-2-14"><a id="__codelineno-2-14" name="__codelineno-2-14" href="#__codelineno-2-14"></a>        <span class="s2">"activation_type"</span><span class="p">:</span> <span class="n">ActivationType</span><span class="o">.</span><span class="n">ReLU</span><span class="p">,</span>
 </span><span id="__span-2-15"><a id="__codelineno-2-15" name="__codelineno-2-15" href="#__codelineno-2-15"></a>    <span class="p">}</span>
 </span><span id="__span-2-16"><a id="__codelineno-2-16" name="__codelineno-2-16" href="#__codelineno-2-16"></a><span class="p">})</span>
 </span><span id="__span-2-17"><a id="__codelineno-2-17" name="__codelineno-2-17" href="#__codelineno-2-17"></a><span class="n">pde_model</span><span class="o">.</span><span class="n">add_params</span><span class="p">({</span>
-</span><span id="__span-2-18"><a id="__codelineno-2-18" name="__codelineno-2-18" href="#__codelineno-2-18"></a>    <span class="s2">&quot;sig&quot;</span><span class="p">:</span> <span class="mf">.1</span><span class="p">,</span>
-</span><span id="__span-2-19"><a id="__codelineno-2-19" name="__codelineno-2-19" href="#__codelineno-2-19"></a>    <span class="s2">&quot;deltae&quot;</span><span class="p">:</span> <span class="mf">.05</span><span class="p">,</span>
-</span><span id="__span-2-20"><a id="__codelineno-2-20" name="__codelineno-2-20" href="#__codelineno-2-20"></a>    <span class="s2">&quot;deltah&quot;</span><span class="p">:</span> <span class="mf">.05</span><span class="p">,</span>
-</span><span id="__span-2-21"><a id="__codelineno-2-21" name="__codelineno-2-21" href="#__codelineno-2-21"></a>    <span class="s2">&quot;rho&quot;</span><span class="p">:</span> <span class="mf">.06</span><span class="p">,</span>
-</span><span id="__span-2-22"><a id="__codelineno-2-22" name="__codelineno-2-22" href="#__codelineno-2-22"></a>    <span class="s2">&quot;r&quot;</span><span class="p">:</span> <span class="mf">.05</span><span class="p">,</span>
-</span><span id="__span-2-23"><a id="__codelineno-2-23" name="__codelineno-2-23" href="#__codelineno-2-23"></a>    <span class="s2">&quot;a&quot;</span><span class="p">:</span> <span class="mf">.11</span><span class="p">,</span>
-</span><span id="__span-2-24"><a id="__codelineno-2-24" name="__codelineno-2-24" href="#__codelineno-2-24"></a>    <span class="s2">&quot;ah&quot;</span><span class="p">:</span> <span class="mf">.07</span><span class="p">,</span>
-</span><span id="__span-2-25"><a id="__codelineno-2-25" name="__codelineno-2-25" href="#__codelineno-2-25"></a>    <span class="s2">&quot;kappa&quot;</span><span class="p">:</span> <span class="mi">2</span><span class="p">,</span>
+</span><span id="__span-2-18"><a id="__codelineno-2-18" name="__codelineno-2-18" href="#__codelineno-2-18"></a>    <span class="s2">"sig"</span><span class="p">:</span> <span class="mf">.1</span><span class="p">,</span>
+</span><span id="__span-2-19"><a id="__codelineno-2-19" name="__codelineno-2-19" href="#__codelineno-2-19"></a>    <span class="s2">"deltae"</span><span class="p">:</span> <span class="mf">.05</span><span class="p">,</span>
+</span><span id="__span-2-20"><a id="__codelineno-2-20" name="__codelineno-2-20" href="#__codelineno-2-20"></a>    <span class="s2">"deltah"</span><span class="p">:</span> <span class="mf">.05</span><span class="p">,</span>
+</span><span id="__span-2-21"><a id="__codelineno-2-21" name="__codelineno-2-21" href="#__codelineno-2-21"></a>    <span class="s2">"rho"</span><span class="p">:</span> <span class="mf">.06</span><span class="p">,</span>
+</span><span id="__span-2-22"><a id="__codelineno-2-22" name="__codelineno-2-22" href="#__codelineno-2-22"></a>    <span class="s2">"r"</span><span class="p">:</span> <span class="mf">.05</span><span class="p">,</span>
+</span><span id="__span-2-23"><a id="__codelineno-2-23" name="__codelineno-2-23" href="#__codelineno-2-23"></a>    <span class="s2">"a"</span><span class="p">:</span> <span class="mf">.11</span><span class="p">,</span>
+</span><span id="__span-2-24"><a id="__codelineno-2-24" name="__codelineno-2-24" href="#__codelineno-2-24"></a>    <span class="s2">"ah"</span><span class="p">:</span> <span class="mf">.07</span><span class="p">,</span>
+</span><span id="__span-2-25"><a id="__codelineno-2-25" name="__codelineno-2-25" href="#__codelineno-2-25"></a>    <span class="s2">"kappa"</span><span class="p">:</span> <span class="mi">2</span><span class="p">,</span>
 </span><span id="__span-2-26"><a id="__codelineno-2-26" name="__codelineno-2-26" href="#__codelineno-2-26"></a><span class="p">})</span>
-</span><span id="__span-2-27"><a id="__codelineno-2-27" name="__codelineno-2-27" href="#__codelineno-2-27"></a><span class="n">pde_model</span><span class="o">.</span><span class="n">add_endog_condition</span><span class="p">(</span><span class="s2">&quot;q&quot;</span><span class="p">,</span> 
-</span><span id="__span-2-28"><a id="__codelineno-2-28" name="__codelineno-2-28" href="#__codelineno-2-28"></a>                              <span class="s2">&quot;q(SV)*r + (q(SV) * q(SV) - 1) / (2*kappa) - ah&quot;</span><span class="p">,</span> <span class="p">{</span><span class="s2">&quot;SV&quot;</span><span class="p">:</span> <span class="n">torch</span><span class="o">.</span><span class="n">zeros</span><span class="p">((</span><span class="mi">1</span><span class="p">,</span> <span class="mi">1</span><span class="p">)),</span> 
-</span><span id="__span-2-29"><a id="__codelineno-2-29" name="__codelineno-2-29" href="#__codelineno-2-29"></a>                                                                                 <span class="s2">&quot;r&quot;</span><span class="p">:</span> <span class="mf">0.05</span><span class="p">,</span> <span class="s2">&quot;ah&quot;</span><span class="p">:</span> <span class="mf">.07</span><span class="p">,</span> <span class="s2">&quot;kappa&quot;</span><span class="p">:</span> <span class="mi">2</span><span class="p">,},</span>
+</span><span id="__span-2-27"><a id="__codelineno-2-27" name="__codelineno-2-27" href="#__codelineno-2-27"></a><span class="n">pde_model</span><span class="o">.</span><span class="n">add_endog_condition</span><span class="p">(</span><span class="s2">"q"</span><span class="p">,</span> 
+</span><span id="__span-2-28"><a id="__codelineno-2-28" name="__codelineno-2-28" href="#__codelineno-2-28"></a>                              <span class="s2">"q(SV)*r + (q(SV) * q(SV) - 1) / (2*kappa) - ah"</span><span class="p">,</span> <span class="p">{</span><span class="s2">"SV"</span><span class="p">:</span> <span class="n">torch</span><span class="o">.</span><span class="n">zeros</span><span class="p">((</span><span class="mi">1</span><span class="p">,</span> <span class="mi">1</span><span class="p">)),</span> 
+</span><span id="__span-2-29"><a id="__codelineno-2-29" name="__codelineno-2-29" href="#__codelineno-2-29"></a>                                                                                 <span class="s2">"r"</span><span class="p">:</span> <span class="mf">0.05</span><span class="p">,</span> <span class="s2">"ah"</span><span class="p">:</span> <span class="mf">.07</span><span class="p">,</span> <span class="s2">"kappa"</span><span class="p">:</span> <span class="mi">2</span><span class="p">,},</span>
 </span><span id="__span-2-30"><a id="__codelineno-2-30" name="__codelineno-2-30" href="#__codelineno-2-30"></a>                              <span class="n">Comparator</span><span class="o">.</span><span class="n">EQ</span><span class="p">,</span>
-</span><span id="__span-2-31"><a id="__codelineno-2-31" name="__codelineno-2-31" href="#__codelineno-2-31"></a>                              <span class="s2">&quot;0&quot;</span><span class="p">,</span> <span class="p">{},</span>
-</span><span id="__span-2-32"><a id="__codelineno-2-32" name="__codelineno-2-32" href="#__codelineno-2-32"></a>                              <span class="n">label</span><span class="o">=</span><span class="s2">&quot;q_min&quot;</span><span class="p">)</span>
-</span><span id="__span-2-33"><a id="__codelineno-2-33" name="__codelineno-2-33" href="#__codelineno-2-33"></a><span class="n">pde_model</span><span class="o">.</span><span class="n">add_equation</span><span class="p">(</span><span class="sa">r</span><span class="s2">&quot;$\iota = \frac{q^2-1}{ 2 * \kappa}$&quot;</span><span class="p">)</span>
-</span><span id="__span-2-34"><a id="__codelineno-2-34" name="__codelineno-2-34" href="#__codelineno-2-34"></a><span class="n">pde_model</span><span class="o">.</span><span class="n">add_equation</span><span class="p">(</span><span class="sa">r</span><span class="s2">&quot;$\sigma_t^q = \frac{\sigma}{1 - \frac</span><span class="si">{1}{q}</span><span class="s2"> * \frac{\partial q}{\partial \eta} * (\psi - \eta)} - \sigma$&quot;</span><span class="p">)</span>
-</span><span id="__span-2-35"><a id="__codelineno-2-35" name="__codelineno-2-35" href="#__codelineno-2-35"></a><span class="n">pde_model</span><span class="o">.</span><span class="n">add_equation</span><span class="p">(</span><span class="sa">r</span><span class="s2">&quot;$\sigma_t^\eta = \frac{\psi - \eta}{\eta} * (\sigma + \sigma_t^q)$&quot;</span><span class="p">)</span>
-</span><span id="__span-2-36"><a id="__codelineno-2-36" name="__codelineno-2-36" href="#__codelineno-2-36"></a><span class="n">pde_model</span><span class="o">.</span><span class="n">add_equation</span><span class="p">(</span><span class="sa">r</span><span class="s2">&quot;$\mu_t^\eta = (\sigma_t^\eta)^2 + \frac{a - \iota}</span><span class="si">{q}</span><span class="s2"> + (1-\psi) * (\underline{\delta} - \delta) - \rho$&quot;</span><span class="p">)</span>
+</span><span id="__span-2-31"><a id="__codelineno-2-31" name="__codelineno-2-31" href="#__codelineno-2-31"></a>                              <span class="s2">"0"</span><span class="p">,</span> <span class="p">{},</span>
+</span><span id="__span-2-32"><a id="__codelineno-2-32" name="__codelineno-2-32" href="#__codelineno-2-32"></a>                              <span class="n">label</span><span class="o">=</span><span class="s2">"q_min"</span><span class="p">)</span>
+</span><span id="__span-2-33"><a id="__codelineno-2-33" name="__codelineno-2-33" href="#__codelineno-2-33"></a><span class="n">pde_model</span><span class="o">.</span><span class="n">add_equation</span><span class="p">(</span><span class="sa">r</span><span class="s2">"$\iota = \frac{q^2-1}{ 2 * \kappa}$"</span><span class="p">)</span>
+</span><span id="__span-2-34"><a id="__codelineno-2-34" name="__codelineno-2-34" href="#__codelineno-2-34"></a><span class="n">pde_model</span><span class="o">.</span><span class="n">add_equation</span><span class="p">(</span><span class="sa">r</span><span class="s2">"$\sigma_t^q = \frac{\sigma}{1 - \frac</span><span class="si">{1}{q}</span><span class="s2"> * \frac{\partial q}{\partial \eta} * (\psi - \eta)} - \sigma$"</span><span class="p">)</span>
+</span><span id="__span-2-35"><a id="__codelineno-2-35" name="__codelineno-2-35" href="#__codelineno-2-35"></a><span class="n">pde_model</span><span class="o">.</span><span class="n">add_equation</span><span class="p">(</span><span class="sa">r</span><span class="s2">"$\sigma_t^\eta = \frac{\psi - \eta}{\eta} * (\sigma + \sigma_t^q)$"</span><span class="p">)</span>
+</span><span id="__span-2-36"><a id="__codelineno-2-36" name="__codelineno-2-36" href="#__codelineno-2-36"></a><span class="n">pde_model</span><span class="o">.</span><span class="n">add_equation</span><span class="p">(</span><span class="sa">r</span><span class="s2">"$\mu_t^\eta = (\sigma_t^\eta)^2 + \frac{a - \iota}</span><span class="si">{q}</span><span class="s2"> + (1-\psi) * (\underline{\delta} - \delta) - \rho$"</span><span class="p">)</span>
 </span><span id="__span-2-37"><a id="__codelineno-2-37" name="__codelineno-2-37" href="#__codelineno-2-37"></a>
-</span><span id="__span-2-38"><a id="__codelineno-2-38" name="__codelineno-2-38" href="#__codelineno-2-38"></a><span class="n">pde_model</span><span class="o">.</span><span class="n">add_constraint</span><span class="p">(</span><span class="s2">&quot;psi&quot;</span><span class="p">,</span> <span class="n">Comparator</span><span class="o">.</span><span class="n">LEQ</span><span class="p">,</span> <span class="s2">&quot;1&quot;</span><span class="p">)</span>
-</span><span id="__span-2-39"><a id="__codelineno-2-39" name="__codelineno-2-39" href="#__codelineno-2-39"></a><span class="n">pde_model</span><span class="o">.</span><span class="n">add_endog_equation</span><span class="p">(</span><span class="sa">r</span><span class="s2">&quot;$(\sigma + \sigma_t^q) ^2 * (\psi / \eta - (1-\psi) / (1-\eta)) = \frac{a - \underline</span><span class="si">{a}</span><span class="s2">}</span><span class="si">{q}</span><span class="s2"> + \underline{\delta} - \delta$&quot;</span><span class="p">)</span>
-</span><span id="__span-2-40"><a id="__codelineno-2-40" name="__codelineno-2-40" href="#__codelineno-2-40"></a><span class="n">pde_model</span><span class="o">.</span><span class="n">add_endog_equation</span><span class="p">(</span><span class="sa">r</span><span class="s2">&quot;$(r*(1-\eta) + \rho * \eta) * q = \psi * a + (1-\psi) * \underline</span><span class="si">{a}</span><span class="s2"> - \iota$&quot;</span><span class="p">)</span>
+</span><span id="__span-2-38"><a id="__codelineno-2-38" name="__codelineno-2-38" href="#__codelineno-2-38"></a><span class="n">pde_model</span><span class="o">.</span><span class="n">add_constraint</span><span class="p">(</span><span class="s2">"psi"</span><span class="p">,</span> <span class="n">Comparator</span><span class="o">.</span><span class="n">LEQ</span><span class="p">,</span> <span class="s2">"1"</span><span class="p">)</span>
+</span><span id="__span-2-39"><a id="__codelineno-2-39" name="__codelineno-2-39" href="#__codelineno-2-39"></a><span class="n">pde_model</span><span class="o">.</span><span class="n">add_endog_equation</span><span class="p">(</span><span class="sa">r</span><span class="s2">"$(\sigma + \sigma_t^q) ^2 * (\psi / \eta - (1-\psi) / (1-\eta)) = \frac{a - \underline</span><span class="si">{a}</span><span class="s2">}</span><span class="si">{q}</span><span class="s2"> + \underline{\delta} - \delta$"</span><span class="p">)</span>
+</span><span id="__span-2-40"><a id="__codelineno-2-40" name="__codelineno-2-40" href="#__codelineno-2-40"></a><span class="n">pde_model</span><span class="o">.</span><span class="n">add_endog_equation</span><span class="p">(</span><span class="sa">r</span><span class="s2">"$(r*(1-\eta) + \rho * \eta) * q = \psi * a + (1-\psi) * \underline</span><span class="si">{a}</span><span class="s2"> - \iota$"</span><span class="p">)</span>
 </span></code></pre></div></p>
 </li>
 <li>
 <p>Train and evaluate
-<div class="language-py highlight"><pre><span></span><code><span id="__span-3-1"><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a><span class="n">pde_model</span><span class="o">.</span><span class="n">load_model</span><span class="p">(</span><span class="n">torch</span><span class="o">.</span><span class="n">load</span><span class="p">(</span><span class="s2">&quot;./models/BruSan14_log_utility/model_init_best.pt&quot;</span><span class="p">))</span>
-</span><span id="__span-3-2"><a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a><span class="n">pde_model</span><span class="o">.</span><span class="n">train_model</span><span class="p">(</span><span class="s2">&quot;./models/BruSan14_log_utility&quot;</span><span class="p">,</span> <span class="s2">&quot;model.pt&quot;</span><span class="p">,</span> <span class="kc">True</span><span class="p">)</span>
+<div class="language-py highlight"><pre><span></span><code><span id="__span-3-1"><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a><span class="n">pde_model</span><span class="o">.</span><span class="n">load_model</span><span class="p">(</span><span class="n">torch</span><span class="o">.</span><span class="n">load</span><span class="p">(</span><span class="s2">"./models/BruSan14_log_utility/model_init_best.pt"</span><span class="p">))</span>
+</span><span id="__span-3-2"><a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a><span class="n">pde_model</span><span class="o">.</span><span class="n">train_model</span><span class="p">(</span><span class="s2">"./models/BruSan14_log_utility"</span><span class="p">,</span> <span class="s2">"model.pt"</span><span class="p">,</span> <span class="kc">True</span><span class="p">)</span>
 </span></code></pre></div></p>
 </li>
 <li>
 <p>To load a trained model
-<div class="language-py highlight"><pre><span></span><code><span id="__span-4-1"><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a><span class="n">pde_model</span><span class="o">.</span><span class="n">load_model</span><span class="p">(</span><span class="n">torch</span><span class="o">.</span><span class="n">load</span><span class="p">(</span><span class="s2">&quot;./models/BruSan14_log_utility/model_init_best.pt&quot;</span><span class="p">))</span>
+<div class="language-py highlight"><pre><span></span><code><span id="__span-4-1"><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a><span class="n">pde_model</span><span class="o">.</span><span class="n">load_model</span><span class="p">(</span><span class="n">torch</span><span class="o">.</span><span class="n">load</span><span class="p">(</span><span class="s2">"./models/BruSan14_log_utility/model_init_best.pt"</span><span class="p">))</span>
 </span></code></pre></div></p>
 </li>
 <li>
 <p>Plot the solutions
-<div class="language-py highlight"><pre><span></span><code><span id="__span-5-1"><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a><span class="n">pde_model</span><span class="o">.</span><span class="n">plot_vars</span><span class="p">([</span><span class="s2">&quot;q&quot;</span><span class="p">,</span> <span class="s2">&quot;psi&quot;</span><span class="p">,</span>
-</span><span id="__span-5-2"><a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a>                    <span class="sa">r</span><span class="s2">&quot;$\sigma_t^q$&quot;</span><span class="p">,</span>
-</span><span id="__span-5-3"><a id="__codelineno-5-3" name="__codelineno-5-3" href="#__codelineno-5-3"></a>                     <span class="sa">r</span><span class="s2">&quot;$\eta\sigma^\eta = \eta*\sigma_t^\eta$&quot;</span><span class="p">,</span>
-</span><span id="__span-5-4"><a id="__codelineno-5-4" name="__codelineno-5-4" href="#__codelineno-5-4"></a>                     <span class="sa">r</span><span class="s2">&quot;$\eta\mu^\eta = \eta*\mu_t^\eta$&quot;</span><span class="p">,</span>
-</span><span id="__span-5-5"><a id="__codelineno-5-5" name="__codelineno-5-5" href="#__codelineno-5-5"></a>                     <span class="s2">&quot;er = psi/e*(sig+sigq)**2&quot;</span><span class="p">],</span> <span class="n">ncols</span><span class="o">=</span><span class="mi">3</span><span class="p">)</span>
+<div class="language-py highlight"><pre><span></span><code><span id="__span-5-1"><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a><span class="n">pde_model</span><span class="o">.</span><span class="n">plot_vars</span><span class="p">([</span><span class="s2">"q"</span><span class="p">,</span> <span class="s2">"psi"</span><span class="p">,</span>
+</span><span id="__span-5-2"><a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a>                    <span class="sa">r</span><span class="s2">"$\sigma_t^q$"</span><span class="p">,</span>
+</span><span id="__span-5-3"><a id="__codelineno-5-3" name="__codelineno-5-3" href="#__codelineno-5-3"></a>                     <span class="sa">r</span><span class="s2">"$\eta\sigma^\eta = \eta*\sigma_t^\eta$"</span><span class="p">,</span>
+</span><span id="__span-5-4"><a id="__codelineno-5-4" name="__codelineno-5-4" href="#__codelineno-5-4"></a>                     <span class="sa">r</span><span class="s2">"$\eta\mu^\eta = \eta*\mu_t^\eta$"</span><span class="p">,</span>
+</span><span id="__span-5-5"><a id="__codelineno-5-5" name="__codelineno-5-5" href="#__codelineno-5-5"></a>                     <span class="s2">"er = psi/e*(sig+sigq)**2"</span><span class="p">],</span> <span class="n">ncols</span><span class="o">=</span><span class="mi">3</span><span class="p">)</span>
 </span></code></pre></div></p>
 </li>
 </ol>
@@ -1681,63 +1642,63 @@ q(1)=-\kappa \rho + \sqrt{\kappa^2 \rho^2+1+2 a \kappa}\\
 <li>
 <p>Solve for region 1.
 <div class="language-py highlight"><pre><span></span><code><span id="__span-6-1"><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a><span class="n">set_seeds</span><span class="p">(</span><span class="mi">0</span><span class="p">)</span>
-</span><span id="__span-6-2"><a id="__codelineno-6-2" name="__codelineno-6-2" href="#__codelineno-6-2"></a><span class="n">pde_model</span> <span class="o">=</span> <span class="n">PDEModel</span><span class="p">(</span><span class="s2">&quot;BruSan14_log_utility&quot;</span><span class="p">,</span> <span class="p">{</span><span class="s2">&quot;sampling_method&quot;</span><span class="p">:</span> <span class="n">SamplingMethod</span><span class="o">.</span><span class="n">FixedGrid</span><span class="p">,</span> <span class="s2">&quot;batch_size&quot;</span><span class="p">:</span> <span class="mi">1000</span><span class="p">,</span>
-</span><span id="__span-6-3"><a id="__codelineno-6-3" name="__codelineno-6-3" href="#__codelineno-6-3"></a>    <span class="s2">&quot;num_epochs&quot;</span><span class="p">:</span> <span class="mi">20000</span><span class="p">,</span> <span class="s2">&quot;loss_log_interval&quot;</span><span class="p">:</span> <span class="mi">100</span><span class="p">,</span> <span class="s2">&quot;optimizer_type&quot;</span><span class="p">:</span> <span class="n">OptimizerType</span><span class="o">.</span><span class="n">Adam</span><span class="p">},</span> <span class="n">latex_var_mapping</span><span class="o">=</span><span class="n">latex_var_mapping</span><span class="p">)</span>
-</span><span id="__span-6-4"><a id="__codelineno-6-4" name="__codelineno-6-4" href="#__codelineno-6-4"></a><span class="n">pde_model</span><span class="o">.</span><span class="n">set_state</span><span class="p">([</span><span class="s2">&quot;e&quot;</span><span class="p">],</span> <span class="p">{</span><span class="s2">&quot;e&quot;</span><span class="p">:</span> <span class="p">[</span><span class="mf">0.001</span><span class="p">,</span> <span class="mf">0.999</span><span class="p">]})</span>
-</span><span id="__span-6-5"><a id="__codelineno-6-5" name="__codelineno-6-5" href="#__codelineno-6-5"></a><span class="n">pde_model</span><span class="o">.</span><span class="n">add_endogs</span><span class="p">([</span><span class="s2">&quot;q&quot;</span><span class="p">,</span> <span class="s2">&quot;psi&quot;</span><span class="p">],</span> <span class="n">configs</span><span class="o">=</span><span class="p">{</span>
-</span><span id="__span-6-6"><a id="__codelineno-6-6" name="__codelineno-6-6" href="#__codelineno-6-6"></a>    <span class="s2">&quot;q&quot;</span><span class="p">:</span> <span class="p">{</span>
-</span><span id="__span-6-7"><a id="__codelineno-6-7" name="__codelineno-6-7" href="#__codelineno-6-7"></a>        <span class="s2">&quot;positive&quot;</span><span class="p">:</span> <span class="kc">True</span><span class="p">,</span>
-</span><span id="__span-6-8"><a id="__codelineno-6-8" name="__codelineno-6-8" href="#__codelineno-6-8"></a>        <span class="s2">&quot;activation_type&quot;</span><span class="p">:</span> <span class="n">ActivationType</span><span class="o">.</span><span class="n">SiLU</span><span class="p">,</span>
+</span><span id="__span-6-2"><a id="__codelineno-6-2" name="__codelineno-6-2" href="#__codelineno-6-2"></a><span class="n">pde_model</span> <span class="o">=</span> <span class="n">PDEModel</span><span class="p">(</span><span class="s2">"BruSan14_log_utility"</span><span class="p">,</span> <span class="p">{</span><span class="s2">"sampling_method"</span><span class="p">:</span> <span class="n">SamplingMethod</span><span class="o">.</span><span class="n">FixedGrid</span><span class="p">,</span> <span class="s2">"batch_size"</span><span class="p">:</span> <span class="mi">1000</span><span class="p">,</span>
+</span><span id="__span-6-3"><a id="__codelineno-6-3" name="__codelineno-6-3" href="#__codelineno-6-3"></a>    <span class="s2">"num_epochs"</span><span class="p">:</span> <span class="mi">20000</span><span class="p">,</span> <span class="s2">"loss_log_interval"</span><span class="p">:</span> <span class="mi">100</span><span class="p">,</span> <span class="s2">"optimizer_type"</span><span class="p">:</span> <span class="n">OptimizerType</span><span class="o">.</span><span class="n">Adam</span><span class="p">},</span> <span class="n">latex_var_mapping</span><span class="o">=</span><span class="n">latex_var_mapping</span><span class="p">)</span>
+</span><span id="__span-6-4"><a id="__codelineno-6-4" name="__codelineno-6-4" href="#__codelineno-6-4"></a><span class="n">pde_model</span><span class="o">.</span><span class="n">set_state</span><span class="p">([</span><span class="s2">"e"</span><span class="p">],</span> <span class="p">{</span><span class="s2">"e"</span><span class="p">:</span> <span class="p">[</span><span class="mf">0.001</span><span class="p">,</span> <span class="mf">0.999</span><span class="p">]})</span>
+</span><span id="__span-6-5"><a id="__codelineno-6-5" name="__codelineno-6-5" href="#__codelineno-6-5"></a><span class="n">pde_model</span><span class="o">.</span><span class="n">add_endogs</span><span class="p">([</span><span class="s2">"q"</span><span class="p">,</span> <span class="s2">"psi"</span><span class="p">],</span> <span class="n">configs</span><span class="o">=</span><span class="p">{</span>
+</span><span id="__span-6-6"><a id="__codelineno-6-6" name="__codelineno-6-6" href="#__codelineno-6-6"></a>    <span class="s2">"q"</span><span class="p">:</span> <span class="p">{</span>
+</span><span id="__span-6-7"><a id="__codelineno-6-7" name="__codelineno-6-7" href="#__codelineno-6-7"></a>        <span class="s2">"positive"</span><span class="p">:</span> <span class="kc">True</span><span class="p">,</span>
+</span><span id="__span-6-8"><a id="__codelineno-6-8" name="__codelineno-6-8" href="#__codelineno-6-8"></a>        <span class="s2">"activation_type"</span><span class="p">:</span> <span class="n">ActivationType</span><span class="o">.</span><span class="n">SiLU</span><span class="p">,</span>
 </span><span id="__span-6-9"><a id="__codelineno-6-9" name="__codelineno-6-9" href="#__codelineno-6-9"></a>    <span class="p">},</span>
-</span><span id="__span-6-10"><a id="__codelineno-6-10" name="__codelineno-6-10" href="#__codelineno-6-10"></a>    <span class="s2">&quot;psi&quot;</span><span class="p">:</span> <span class="p">{</span>
-</span><span id="__span-6-11"><a id="__codelineno-6-11" name="__codelineno-6-11" href="#__codelineno-6-11"></a>        <span class="s2">&quot;positive&quot;</span><span class="p">:</span> <span class="kc">True</span><span class="p">,</span> 
-</span><span id="__span-6-12"><a id="__codelineno-6-12" name="__codelineno-6-12" href="#__codelineno-6-12"></a>        <span class="s2">&quot;activation_type&quot;</span><span class="p">:</span> <span class="n">ActivationType</span><span class="o">.</span><span class="n">SiLU</span><span class="p">,</span>
+</span><span id="__span-6-10"><a id="__codelineno-6-10" name="__codelineno-6-10" href="#__codelineno-6-10"></a>    <span class="s2">"psi"</span><span class="p">:</span> <span class="p">{</span>
+</span><span id="__span-6-11"><a id="__codelineno-6-11" name="__codelineno-6-11" href="#__codelineno-6-11"></a>        <span class="s2">"positive"</span><span class="p">:</span> <span class="kc">True</span><span class="p">,</span> 
+</span><span id="__span-6-12"><a id="__codelineno-6-12" name="__codelineno-6-12" href="#__codelineno-6-12"></a>        <span class="s2">"activation_type"</span><span class="p">:</span> <span class="n">ActivationType</span><span class="o">.</span><span class="n">SiLU</span><span class="p">,</span>
 </span><span id="__span-6-13"><a id="__codelineno-6-13" name="__codelineno-6-13" href="#__codelineno-6-13"></a>    <span class="p">}</span>
 </span><span id="__span-6-14"><a id="__codelineno-6-14" name="__codelineno-6-14" href="#__codelineno-6-14"></a><span class="p">})</span>
 </span><span id="__span-6-15"><a id="__codelineno-6-15" name="__codelineno-6-15" href="#__codelineno-6-15"></a><span class="n">pde_model</span><span class="o">.</span><span class="n">add_params</span><span class="p">({</span>
-</span><span id="__span-6-16"><a id="__codelineno-6-16" name="__codelineno-6-16" href="#__codelineno-6-16"></a>    <span class="s2">&quot;sig&quot;</span><span class="p">:</span> <span class="mf">.1</span><span class="p">,</span>
-</span><span id="__span-6-17"><a id="__codelineno-6-17" name="__codelineno-6-17" href="#__codelineno-6-17"></a>    <span class="s2">&quot;deltae&quot;</span><span class="p">:</span> <span class="mf">.05</span><span class="p">,</span>
-</span><span id="__span-6-18"><a id="__codelineno-6-18" name="__codelineno-6-18" href="#__codelineno-6-18"></a>    <span class="s2">&quot;deltah&quot;</span><span class="p">:</span> <span class="mf">.05</span><span class="p">,</span>
-</span><span id="__span-6-19"><a id="__codelineno-6-19" name="__codelineno-6-19" href="#__codelineno-6-19"></a>    <span class="s2">&quot;rho&quot;</span><span class="p">:</span> <span class="mf">.06</span><span class="p">,</span>
-</span><span id="__span-6-20"><a id="__codelineno-6-20" name="__codelineno-6-20" href="#__codelineno-6-20"></a>    <span class="s2">&quot;r&quot;</span><span class="p">:</span> <span class="mf">.05</span><span class="p">,</span>
-</span><span id="__span-6-21"><a id="__codelineno-6-21" name="__codelineno-6-21" href="#__codelineno-6-21"></a>    <span class="s2">&quot;a&quot;</span><span class="p">:</span> <span class="mf">.11</span><span class="p">,</span>
-</span><span id="__span-6-22"><a id="__codelineno-6-22" name="__codelineno-6-22" href="#__codelineno-6-22"></a>    <span class="s2">&quot;ah&quot;</span><span class="p">:</span> <span class="mf">.07</span><span class="p">,</span>
-</span><span id="__span-6-23"><a id="__codelineno-6-23" name="__codelineno-6-23" href="#__codelineno-6-23"></a>    <span class="s2">&quot;kappa&quot;</span><span class="p">:</span> <span class="mi">2</span><span class="p">,</span>
+</span><span id="__span-6-16"><a id="__codelineno-6-16" name="__codelineno-6-16" href="#__codelineno-6-16"></a>    <span class="s2">"sig"</span><span class="p">:</span> <span class="mf">.1</span><span class="p">,</span>
+</span><span id="__span-6-17"><a id="__codelineno-6-17" name="__codelineno-6-17" href="#__codelineno-6-17"></a>    <span class="s2">"deltae"</span><span class="p">:</span> <span class="mf">.05</span><span class="p">,</span>
+</span><span id="__span-6-18"><a id="__codelineno-6-18" name="__codelineno-6-18" href="#__codelineno-6-18"></a>    <span class="s2">"deltah"</span><span class="p">:</span> <span class="mf">.05</span><span class="p">,</span>
+</span><span id="__span-6-19"><a id="__codelineno-6-19" name="__codelineno-6-19" href="#__codelineno-6-19"></a>    <span class="s2">"rho"</span><span class="p">:</span> <span class="mf">.06</span><span class="p">,</span>
+</span><span id="__span-6-20"><a id="__codelineno-6-20" name="__codelineno-6-20" href="#__codelineno-6-20"></a>    <span class="s2">"r"</span><span class="p">:</span> <span class="mf">.05</span><span class="p">,</span>
+</span><span id="__span-6-21"><a id="__codelineno-6-21" name="__codelineno-6-21" href="#__codelineno-6-21"></a>    <span class="s2">"a"</span><span class="p">:</span> <span class="mf">.11</span><span class="p">,</span>
+</span><span id="__span-6-22"><a id="__codelineno-6-22" name="__codelineno-6-22" href="#__codelineno-6-22"></a>    <span class="s2">"ah"</span><span class="p">:</span> <span class="mf">.07</span><span class="p">,</span>
+</span><span id="__span-6-23"><a id="__codelineno-6-23" name="__codelineno-6-23" href="#__codelineno-6-23"></a>    <span class="s2">"kappa"</span><span class="p">:</span> <span class="mi">2</span><span class="p">,</span>
 </span><span id="__span-6-24"><a id="__codelineno-6-24" name="__codelineno-6-24" href="#__codelineno-6-24"></a><span class="p">})</span>
-</span><span id="__span-6-25"><a id="__codelineno-6-25" name="__codelineno-6-25" href="#__codelineno-6-25"></a><span class="n">pde_model</span><span class="o">.</span><span class="n">add_endog_condition</span><span class="p">(</span><span class="s2">&quot;q&quot;</span><span class="p">,</span> 
-</span><span id="__span-6-26"><a id="__codelineno-6-26" name="__codelineno-6-26" href="#__codelineno-6-26"></a>                              <span class="s2">&quot;q(SV)&quot;</span><span class="p">,</span> 
-</span><span id="__span-6-27"><a id="__codelineno-6-27" name="__codelineno-6-27" href="#__codelineno-6-27"></a>                              <span class="p">{</span><span class="s2">&quot;SV&quot;</span><span class="p">:</span> <span class="n">torch</span><span class="o">.</span><span class="n">zeros</span><span class="p">((</span><span class="mi">1</span><span class="p">,</span> <span class="mi">1</span><span class="p">))},</span>
+</span><span id="__span-6-25"><a id="__codelineno-6-25" name="__codelineno-6-25" href="#__codelineno-6-25"></a><span class="n">pde_model</span><span class="o">.</span><span class="n">add_endog_condition</span><span class="p">(</span><span class="s2">"q"</span><span class="p">,</span> 
+</span><span id="__span-6-26"><a id="__codelineno-6-26" name="__codelineno-6-26" href="#__codelineno-6-26"></a>                              <span class="s2">"q(SV)"</span><span class="p">,</span> 
+</span><span id="__span-6-27"><a id="__codelineno-6-27" name="__codelineno-6-27" href="#__codelineno-6-27"></a>                              <span class="p">{</span><span class="s2">"SV"</span><span class="p">:</span> <span class="n">torch</span><span class="o">.</span><span class="n">zeros</span><span class="p">((</span><span class="mi">1</span><span class="p">,</span> <span class="mi">1</span><span class="p">))},</span>
 </span><span id="__span-6-28"><a id="__codelineno-6-28" name="__codelineno-6-28" href="#__codelineno-6-28"></a>                              <span class="n">Comparator</span><span class="o">.</span><span class="n">EQ</span><span class="p">,</span>
-</span><span id="__span-6-29"><a id="__codelineno-6-29" name="__codelineno-6-29" href="#__codelineno-6-29"></a>                              <span class="s2">&quot;-kappa*r + (kappa**2*r**2 + 1 + 2*ah*kappa)**0.5&quot;</span><span class="p">,</span> <span class="p">{</span><span class="s2">&quot;r&quot;</span><span class="p">:</span> <span class="mf">0.05</span><span class="p">,</span> <span class="s2">&quot;ah&quot;</span><span class="p">:</span> <span class="mf">.07</span><span class="p">,</span> <span class="s2">&quot;kappa&quot;</span><span class="p">:</span> <span class="mi">2</span><span class="p">},</span>
-</span><span id="__span-6-30"><a id="__codelineno-6-30" name="__codelineno-6-30" href="#__codelineno-6-30"></a>                              <span class="n">label</span><span class="o">=</span><span class="s2">&quot;q_min&quot;</span><span class="p">,</span> <span class="n">weight</span><span class="o">=</span><span class="mi">100</span><span class="p">)</span>
-</span><span id="__span-6-31"><a id="__codelineno-6-31" name="__codelineno-6-31" href="#__codelineno-6-31"></a><span class="n">pde_model</span><span class="o">.</span><span class="n">add_endog_condition</span><span class="p">(</span><span class="s2">&quot;q&quot;</span><span class="p">,</span> 
-</span><span id="__span-6-32"><a id="__codelineno-6-32" name="__codelineno-6-32" href="#__codelineno-6-32"></a>                              <span class="s2">&quot;q(SV)&quot;</span><span class="p">,</span> 
-</span><span id="__span-6-33"><a id="__codelineno-6-33" name="__codelineno-6-33" href="#__codelineno-6-33"></a>                              <span class="p">{</span><span class="s2">&quot;SV&quot;</span><span class="p">:</span> <span class="n">torch</span><span class="o">.</span><span class="n">ones</span><span class="p">((</span><span class="mi">1</span><span class="p">,</span> <span class="mi">1</span><span class="p">))},</span>
+</span><span id="__span-6-29"><a id="__codelineno-6-29" name="__codelineno-6-29" href="#__codelineno-6-29"></a>                              <span class="s2">"-kappa*r + (kappa**2*r**2 + 1 + 2*ah*kappa)**0.5"</span><span class="p">,</span> <span class="p">{</span><span class="s2">"r"</span><span class="p">:</span> <span class="mf">0.05</span><span class="p">,</span> <span class="s2">"ah"</span><span class="p">:</span> <span class="mf">.07</span><span class="p">,</span> <span class="s2">"kappa"</span><span class="p">:</span> <span class="mi">2</span><span class="p">},</span>
+</span><span id="__span-6-30"><a id="__codelineno-6-30" name="__codelineno-6-30" href="#__codelineno-6-30"></a>                              <span class="n">label</span><span class="o">=</span><span class="s2">"q_min"</span><span class="p">,</span> <span class="n">weight</span><span class="o">=</span><span class="mi">100</span><span class="p">)</span>
+</span><span id="__span-6-31"><a id="__codelineno-6-31" name="__codelineno-6-31" href="#__codelineno-6-31"></a><span class="n">pde_model</span><span class="o">.</span><span class="n">add_endog_condition</span><span class="p">(</span><span class="s2">"q"</span><span class="p">,</span> 
+</span><span id="__span-6-32"><a id="__codelineno-6-32" name="__codelineno-6-32" href="#__codelineno-6-32"></a>                              <span class="s2">"q(SV)"</span><span class="p">,</span> 
+</span><span id="__span-6-33"><a id="__codelineno-6-33" name="__codelineno-6-33" href="#__codelineno-6-33"></a>                              <span class="p">{</span><span class="s2">"SV"</span><span class="p">:</span> <span class="n">torch</span><span class="o">.</span><span class="n">ones</span><span class="p">((</span><span class="mi">1</span><span class="p">,</span> <span class="mi">1</span><span class="p">))},</span>
 </span><span id="__span-6-34"><a id="__codelineno-6-34" name="__codelineno-6-34" href="#__codelineno-6-34"></a>                              <span class="n">Comparator</span><span class="o">.</span><span class="n">EQ</span><span class="p">,</span>
-</span><span id="__span-6-35"><a id="__codelineno-6-35" name="__codelineno-6-35" href="#__codelineno-6-35"></a>                              <span class="s2">&quot;-kappa*rho + (kappa**2*rho**2 + 1 + 2*a*kappa)**0.5&quot;</span><span class="p">,</span> <span class="p">{</span><span class="s2">&quot;rho&quot;</span><span class="p">:</span> <span class="mf">0.06</span><span class="p">,</span> <span class="s2">&quot;a&quot;</span><span class="p">:</span> <span class="mf">.11</span><span class="p">,</span> <span class="s2">&quot;kappa&quot;</span><span class="p">:</span> <span class="mi">2</span><span class="p">},</span>
-</span><span id="__span-6-36"><a id="__codelineno-6-36" name="__codelineno-6-36" href="#__codelineno-6-36"></a>                              <span class="n">label</span><span class="o">=</span><span class="s2">&quot;q_max&quot;</span><span class="p">,</span> <span class="n">weight</span><span class="o">=</span><span class="mi">100</span><span class="p">)</span>
-</span><span id="__span-6-37"><a id="__codelineno-6-37" name="__codelineno-6-37" href="#__codelineno-6-37"></a><span class="n">pde_model</span><span class="o">.</span><span class="n">add_endog_condition</span><span class="p">(</span><span class="s2">&quot;psi&quot;</span><span class="p">,</span> 
-</span><span id="__span-6-38"><a id="__codelineno-6-38" name="__codelineno-6-38" href="#__codelineno-6-38"></a>                              <span class="s2">&quot;psi(SV)&quot;</span><span class="p">,</span> 
-</span><span id="__span-6-39"><a id="__codelineno-6-39" name="__codelineno-6-39" href="#__codelineno-6-39"></a>                              <span class="p">{</span><span class="s2">&quot;SV&quot;</span><span class="p">:</span> <span class="n">torch</span><span class="o">.</span><span class="n">zeros</span><span class="p">((</span><span class="mi">1</span><span class="p">,</span> <span class="mi">1</span><span class="p">))},</span>
+</span><span id="__span-6-35"><a id="__codelineno-6-35" name="__codelineno-6-35" href="#__codelineno-6-35"></a>                              <span class="s2">"-kappa*rho + (kappa**2*rho**2 + 1 + 2*a*kappa)**0.5"</span><span class="p">,</span> <span class="p">{</span><span class="s2">"rho"</span><span class="p">:</span> <span class="mf">0.06</span><span class="p">,</span> <span class="s2">"a"</span><span class="p">:</span> <span class="mf">.11</span><span class="p">,</span> <span class="s2">"kappa"</span><span class="p">:</span> <span class="mi">2</span><span class="p">},</span>
+</span><span id="__span-6-36"><a id="__codelineno-6-36" name="__codelineno-6-36" href="#__codelineno-6-36"></a>                              <span class="n">label</span><span class="o">=</span><span class="s2">"q_max"</span><span class="p">,</span> <span class="n">weight</span><span class="o">=</span><span class="mi">100</span><span class="p">)</span>
+</span><span id="__span-6-37"><a id="__codelineno-6-37" name="__codelineno-6-37" href="#__codelineno-6-37"></a><span class="n">pde_model</span><span class="o">.</span><span class="n">add_endog_condition</span><span class="p">(</span><span class="s2">"psi"</span><span class="p">,</span> 
+</span><span id="__span-6-38"><a id="__codelineno-6-38" name="__codelineno-6-38" href="#__codelineno-6-38"></a>                              <span class="s2">"psi(SV)"</span><span class="p">,</span> 
+</span><span id="__span-6-39"><a id="__codelineno-6-39" name="__codelineno-6-39" href="#__codelineno-6-39"></a>                              <span class="p">{</span><span class="s2">"SV"</span><span class="p">:</span> <span class="n">torch</span><span class="o">.</span><span class="n">zeros</span><span class="p">((</span><span class="mi">1</span><span class="p">,</span> <span class="mi">1</span><span class="p">))},</span>
 </span><span id="__span-6-40"><a id="__codelineno-6-40" name="__codelineno-6-40" href="#__codelineno-6-40"></a>                              <span class="n">Comparator</span><span class="o">.</span><span class="n">EQ</span><span class="p">,</span>
-</span><span id="__span-6-41"><a id="__codelineno-6-41" name="__codelineno-6-41" href="#__codelineno-6-41"></a>                              <span class="s2">&quot;0&quot;</span><span class="p">,</span> <span class="p">{},</span>
-</span><span id="__span-6-42"><a id="__codelineno-6-42" name="__codelineno-6-42" href="#__codelineno-6-42"></a>                              <span class="n">label</span><span class="o">=</span><span class="s2">&quot;psi_min&quot;</span><span class="p">,</span> <span class="n">weight</span><span class="o">=</span><span class="mi">100</span><span class="p">)</span>
-</span><span id="__span-6-43"><a id="__codelineno-6-43" name="__codelineno-6-43" href="#__codelineno-6-43"></a><span class="n">pde_model</span><span class="o">.</span><span class="n">add_endog_condition</span><span class="p">(</span><span class="s2">&quot;psi&quot;</span><span class="p">,</span> 
-</span><span id="__span-6-44"><a id="__codelineno-6-44" name="__codelineno-6-44" href="#__codelineno-6-44"></a>                              <span class="s2">&quot;psi(SV)&quot;</span><span class="p">,</span> 
-</span><span id="__span-6-45"><a id="__codelineno-6-45" name="__codelineno-6-45" href="#__codelineno-6-45"></a>                              <span class="p">{</span><span class="s2">&quot;SV&quot;</span><span class="p">:</span> <span class="n">torch</span><span class="o">.</span><span class="n">ones</span><span class="p">((</span><span class="mi">1</span><span class="p">,</span> <span class="mi">1</span><span class="p">))},</span>
+</span><span id="__span-6-41"><a id="__codelineno-6-41" name="__codelineno-6-41" href="#__codelineno-6-41"></a>                              <span class="s2">"0"</span><span class="p">,</span> <span class="p">{},</span>
+</span><span id="__span-6-42"><a id="__codelineno-6-42" name="__codelineno-6-42" href="#__codelineno-6-42"></a>                              <span class="n">label</span><span class="o">=</span><span class="s2">"psi_min"</span><span class="p">,</span> <span class="n">weight</span><span class="o">=</span><span class="mi">100</span><span class="p">)</span>
+</span><span id="__span-6-43"><a id="__codelineno-6-43" name="__codelineno-6-43" href="#__codelineno-6-43"></a><span class="n">pde_model</span><span class="o">.</span><span class="n">add_endog_condition</span><span class="p">(</span><span class="s2">"psi"</span><span class="p">,</span> 
+</span><span id="__span-6-44"><a id="__codelineno-6-44" name="__codelineno-6-44" href="#__codelineno-6-44"></a>                              <span class="s2">"psi(SV)"</span><span class="p">,</span> 
+</span><span id="__span-6-45"><a id="__codelineno-6-45" name="__codelineno-6-45" href="#__codelineno-6-45"></a>                              <span class="p">{</span><span class="s2">"SV"</span><span class="p">:</span> <span class="n">torch</span><span class="o">.</span><span class="n">ones</span><span class="p">((</span><span class="mi">1</span><span class="p">,</span> <span class="mi">1</span><span class="p">))},</span>
 </span><span id="__span-6-46"><a id="__codelineno-6-46" name="__codelineno-6-46" href="#__codelineno-6-46"></a>                              <span class="n">Comparator</span><span class="o">.</span><span class="n">EQ</span><span class="p">,</span>
-</span><span id="__span-6-47"><a id="__codelineno-6-47" name="__codelineno-6-47" href="#__codelineno-6-47"></a>                              <span class="s2">&quot;1&quot;</span><span class="p">,</span> <span class="p">{},</span>
-</span><span id="__span-6-48"><a id="__codelineno-6-48" name="__codelineno-6-48" href="#__codelineno-6-48"></a>                              <span class="n">label</span><span class="o">=</span><span class="s2">&quot;psi_max&quot;</span><span class="p">,</span> <span class="n">weight</span><span class="o">=</span><span class="mi">100</span><span class="p">)</span>
+</span><span id="__span-6-47"><a id="__codelineno-6-47" name="__codelineno-6-47" href="#__codelineno-6-47"></a>                              <span class="s2">"1"</span><span class="p">,</span> <span class="p">{},</span>
+</span><span id="__span-6-48"><a id="__codelineno-6-48" name="__codelineno-6-48" href="#__codelineno-6-48"></a>                              <span class="n">label</span><span class="o">=</span><span class="s2">"psi_max"</span><span class="p">,</span> <span class="n">weight</span><span class="o">=</span><span class="mi">100</span><span class="p">)</span>
 </span><span id="__span-6-49"><a id="__codelineno-6-49" name="__codelineno-6-49" href="#__codelineno-6-49"></a>
-</span><span id="__span-6-50"><a id="__codelineno-6-50" name="__codelineno-6-50" href="#__codelineno-6-50"></a><span class="n">pde_model</span><span class="o">.</span><span class="n">add_equation</span><span class="p">(</span><span class="sa">r</span><span class="s2">&quot;$\iota = \frac{q^2-1}{ 2 * \kappa}$&quot;</span><span class="p">)</span>
-</span><span id="__span-6-51"><a id="__codelineno-6-51" name="__codelineno-6-51" href="#__codelineno-6-51"></a><span class="n">pde_model</span><span class="o">.</span><span class="n">add_equation</span><span class="p">(</span><span class="sa">r</span><span class="s2">&quot;$\sigma_t^q = \frac{\sigma}{1 - \frac</span><span class="si">{1}{q}</span><span class="s2"> * \frac{\partial q}{\partial \eta} * (\psi - \eta)} - \sigma$&quot;</span><span class="p">)</span>
-</span><span id="__span-6-52"><a id="__codelineno-6-52" name="__codelineno-6-52" href="#__codelineno-6-52"></a><span class="n">pde_model</span><span class="o">.</span><span class="n">add_equation</span><span class="p">(</span><span class="sa">r</span><span class="s2">&quot;$\sigma_t^\eta = \frac{\psi - \eta}{\eta} * (\sigma + \sigma_t^q)$&quot;</span><span class="p">)</span>
-</span><span id="__span-6-53"><a id="__codelineno-6-53" name="__codelineno-6-53" href="#__codelineno-6-53"></a><span class="n">pde_model</span><span class="o">.</span><span class="n">add_equation</span><span class="p">(</span><span class="sa">r</span><span class="s2">&quot;$\mu_t^\eta = (\sigma_t^\eta)^2 + \frac{a - \iota}</span><span class="si">{q}</span><span class="s2"> + (1-\psi) * (\underline{\delta} - \delta) - \rho$&quot;</span><span class="p">)</span>
+</span><span id="__span-6-50"><a id="__codelineno-6-50" name="__codelineno-6-50" href="#__codelineno-6-50"></a><span class="n">pde_model</span><span class="o">.</span><span class="n">add_equation</span><span class="p">(</span><span class="sa">r</span><span class="s2">"$\iota = \frac{q^2-1}{ 2 * \kappa}$"</span><span class="p">)</span>
+</span><span id="__span-6-51"><a id="__codelineno-6-51" name="__codelineno-6-51" href="#__codelineno-6-51"></a><span class="n">pde_model</span><span class="o">.</span><span class="n">add_equation</span><span class="p">(</span><span class="sa">r</span><span class="s2">"$\sigma_t^q = \frac{\sigma}{1 - \frac</span><span class="si">{1}{q}</span><span class="s2"> * \frac{\partial q}{\partial \eta} * (\psi - \eta)} - \sigma$"</span><span class="p">)</span>
+</span><span id="__span-6-52"><a id="__codelineno-6-52" name="__codelineno-6-52" href="#__codelineno-6-52"></a><span class="n">pde_model</span><span class="o">.</span><span class="n">add_equation</span><span class="p">(</span><span class="sa">r</span><span class="s2">"$\sigma_t^\eta = \frac{\psi - \eta}{\eta} * (\sigma + \sigma_t^q)$"</span><span class="p">)</span>
+</span><span id="__span-6-53"><a id="__codelineno-6-53" name="__codelineno-6-53" href="#__codelineno-6-53"></a><span class="n">pde_model</span><span class="o">.</span><span class="n">add_equation</span><span class="p">(</span><span class="sa">r</span><span class="s2">"$\mu_t^\eta = (\sigma_t^\eta)^2 + \frac{a - \iota}</span><span class="si">{q}</span><span class="s2"> + (1-\psi) * (\underline{\delta} - \delta) - \rho$"</span><span class="p">)</span>
 </span><span id="__span-6-54"><a id="__codelineno-6-54" name="__codelineno-6-54" href="#__codelineno-6-54"></a>
-</span><span id="__span-6-55"><a id="__codelineno-6-55" name="__codelineno-6-55" href="#__codelineno-6-55"></a><span class="n">pde_model</span><span class="o">.</span><span class="n">add_endog_equation</span><span class="p">(</span><span class="sa">r</span><span class="s2">&quot;$(r*(1-\eta) + \rho * \eta) * q = \psi * a + (1-\psi) * \underline</span><span class="si">{a}</span><span class="s2"> - \iota$&quot;</span><span class="p">,</span> <span class="n">loss_reduction</span><span class="o">=</span><span class="n">LossReductionMethod</span><span class="o">.</span><span class="n">SSE</span><span class="p">)</span>
-</span><span id="__span-6-56"><a id="__codelineno-6-56" name="__codelineno-6-56" href="#__codelineno-6-56"></a><span class="n">pde_model</span><span class="o">.</span><span class="n">add_endog_equation</span><span class="p">(</span><span class="sa">r</span><span class="s2">&quot;$(\sigma + \sigma_t^q) ^2 * \frac{q * (\psi - \eta)}{\eta * (1-\eta)} = (a - \underline</span><span class="si">{a}</span><span class="s2">) + (\underline{\delta} - \delta) * q$&quot;</span><span class="p">,</span> <span class="n">loss_reduction</span><span class="o">=</span><span class="n">LossReductionMethod</span><span class="o">.</span><span class="n">SSE</span><span class="p">,</span> <span class="n">weight</span><span class="o">=</span><span class="mi">2</span><span class="p">)</span>
-</span><span id="__span-6-57"><a id="__codelineno-6-57" name="__codelineno-6-57" href="#__codelineno-6-57"></a><span class="n">pde_model</span><span class="o">.</span><span class="n">train_model</span><span class="p">(</span><span class="s2">&quot;./models/BruSan14_log_utility_relu_split&quot;</span><span class="p">,</span> <span class="s2">&quot;region1.pt&quot;</span><span class="p">,</span> <span class="kc">True</span><span class="p">)</span>
-</span><span id="__span-6-58"><a id="__codelineno-6-58" name="__codelineno-6-58" href="#__codelineno-6-58"></a><span class="n">pde_model</span><span class="o">.</span><span class="n">load_model</span><span class="p">(</span><span class="n">torch</span><span class="o">.</span><span class="n">load</span><span class="p">(</span><span class="s2">&quot;./models/BruSan14_log_utility_relu_split/region1_best.pt&quot;</span><span class="p">))</span>
+</span><span id="__span-6-55"><a id="__codelineno-6-55" name="__codelineno-6-55" href="#__codelineno-6-55"></a><span class="n">pde_model</span><span class="o">.</span><span class="n">add_endog_equation</span><span class="p">(</span><span class="sa">r</span><span class="s2">"$(r*(1-\eta) + \rho * \eta) * q = \psi * a + (1-\psi) * \underline</span><span class="si">{a}</span><span class="s2"> - \iota$"</span><span class="p">,</span> <span class="n">loss_reduction</span><span class="o">=</span><span class="n">LossReductionMethod</span><span class="o">.</span><span class="n">SSE</span><span class="p">)</span>
+</span><span id="__span-6-56"><a id="__codelineno-6-56" name="__codelineno-6-56" href="#__codelineno-6-56"></a><span class="n">pde_model</span><span class="o">.</span><span class="n">add_endog_equation</span><span class="p">(</span><span class="sa">r</span><span class="s2">"$(\sigma + \sigma_t^q) ^2 * \frac{q * (\psi - \eta)}{\eta * (1-\eta)} = (a - \underline</span><span class="si">{a}</span><span class="s2">) + (\underline{\delta} - \delta) * q$"</span><span class="p">,</span> <span class="n">loss_reduction</span><span class="o">=</span><span class="n">LossReductionMethod</span><span class="o">.</span><span class="n">SSE</span><span class="p">,</span> <span class="n">weight</span><span class="o">=</span><span class="mi">2</span><span class="p">)</span>
+</span><span id="__span-6-57"><a id="__codelineno-6-57" name="__codelineno-6-57" href="#__codelineno-6-57"></a><span class="n">pde_model</span><span class="o">.</span><span class="n">train_model</span><span class="p">(</span><span class="s2">"./models/BruSan14_log_utility_relu_split"</span><span class="p">,</span> <span class="s2">"region1.pt"</span><span class="p">,</span> <span class="kc">True</span><span class="p">)</span>
+</span><span id="__span-6-58"><a id="__codelineno-6-58" name="__codelineno-6-58" href="#__codelineno-6-58"></a><span class="n">pde_model</span><span class="o">.</span><span class="n">load_model</span><span class="p">(</span><span class="n">torch</span><span class="o">.</span><span class="n">load</span><span class="p">(</span><span class="s2">"./models/BruSan14_log_utility_relu_split/region1_best.pt"</span><span class="p">))</span>
 </span><span id="__span-6-59"><a id="__codelineno-6-59" name="__codelineno-6-59" href="#__codelineno-6-59"></a><span class="n">pde_model</span><span class="o">.</span><span class="n">eval_model</span><span class="p">(</span><span class="kc">True</span><span class="p">)</span>
 </span></code></pre></div></p>
 </li>
@@ -1749,21 +1710,21 @@ q(1)=-\kappa \rho + \sqrt{\kappa^2 \rho^2+1+2 a \kappa}\\
 </span><span id="__span-7-4"><a id="__codelineno-7-4" name="__codelineno-7-4" href="#__codelineno-7-4"></a><span class="k">for</span> <span class="n">i</span><span class="p">,</span> <span class="n">sv_name</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="n">pde_model</span><span class="o">.</span><span class="n">state_variables</span><span class="p">):</span>
 </span><span id="__span-7-5"><a id="__codelineno-7-5" name="__codelineno-7-5" href="#__codelineno-7-5"></a>    <span class="n">pde_model</span><span class="o">.</span><span class="n">variable_val_dict</span><span class="p">[</span><span class="n">sv_name</span><span class="p">]</span> <span class="o">=</span> <span class="n">SV</span><span class="p">[:,</span> <span class="n">i</span><span class="p">:</span><span class="n">i</span><span class="o">+</span><span class="mi">1</span><span class="p">]</span>
 </span><span id="__span-7-6"><a id="__codelineno-7-6" name="__codelineno-7-6" href="#__codelineno-7-6"></a><span class="n">pde_model</span><span class="o">.</span><span class="n">update_variables</span><span class="p">(</span><span class="n">SV</span><span class="p">)</span>
-</span><span id="__span-7-7"><a id="__codelineno-7-7" name="__codelineno-7-7" href="#__codelineno-7-7"></a><span class="n">q_region1</span> <span class="o">=</span> <span class="n">pde_model</span><span class="o">.</span><span class="n">variable_val_dict</span><span class="p">[</span><span class="s2">&quot;q&quot;</span><span class="p">]</span><span class="o">.</span><span class="n">detach</span><span class="p">()</span><span class="o">.</span><span class="n">cpu</span><span class="p">()</span><span class="o">.</span><span class="n">numpy</span><span class="p">()</span><span class="o">.</span><span class="n">reshape</span><span class="p">(</span><span class="o">-</span><span class="mi">1</span><span class="p">)</span>
-</span><span id="__span-7-8"><a id="__codelineno-7-8" name="__codelineno-7-8" href="#__codelineno-7-8"></a><span class="n">psi_region1</span> <span class="o">=</span> <span class="n">pde_model</span><span class="o">.</span><span class="n">variable_val_dict</span><span class="p">[</span><span class="s2">&quot;psi&quot;</span><span class="p">]</span><span class="o">.</span><span class="n">detach</span><span class="p">()</span><span class="o">.</span><span class="n">cpu</span><span class="p">()</span><span class="o">.</span><span class="n">numpy</span><span class="p">()</span><span class="o">.</span><span class="n">reshape</span><span class="p">(</span><span class="o">-</span><span class="mi">1</span><span class="p">)</span>
-</span><span id="__span-7-9"><a id="__codelineno-7-9" name="__codelineno-7-9" href="#__codelineno-7-9"></a><span class="n">sigq_region1</span> <span class="o">=</span> <span class="n">pde_model</span><span class="o">.</span><span class="n">variable_val_dict</span><span class="p">[</span><span class="s2">&quot;sigq&quot;</span><span class="p">]</span><span class="o">.</span><span class="n">detach</span><span class="p">()</span><span class="o">.</span><span class="n">cpu</span><span class="p">()</span><span class="o">.</span><span class="n">numpy</span><span class="p">()</span><span class="o">.</span><span class="n">reshape</span><span class="p">(</span><span class="o">-</span><span class="mi">1</span><span class="p">)</span>
-</span><span id="__span-7-10"><a id="__codelineno-7-10" name="__codelineno-7-10" href="#__codelineno-7-10"></a><span class="n">esige_region1</span> <span class="o">=</span> <span class="p">(</span><span class="n">SV</span> <span class="o">*</span> <span class="n">pde_model</span><span class="o">.</span><span class="n">variable_val_dict</span><span class="p">[</span><span class="s2">&quot;sige&quot;</span><span class="p">])</span><span class="o">.</span><span class="n">detach</span><span class="p">()</span><span class="o">.</span><span class="n">cpu</span><span class="p">()</span><span class="o">.</span><span class="n">numpy</span><span class="p">()</span><span class="o">.</span><span class="n">reshape</span><span class="p">(</span><span class="o">-</span><span class="mi">1</span><span class="p">)</span>
-</span><span id="__span-7-11"><a id="__codelineno-7-11" name="__codelineno-7-11" href="#__codelineno-7-11"></a><span class="n">emue_region1</span> <span class="o">=</span> <span class="p">(</span><span class="n">SV</span> <span class="o">*</span> <span class="n">pde_model</span><span class="o">.</span><span class="n">variable_val_dict</span><span class="p">[</span><span class="s2">&quot;mue&quot;</span><span class="p">])</span><span class="o">.</span><span class="n">detach</span><span class="p">()</span><span class="o">.</span><span class="n">cpu</span><span class="p">()</span><span class="o">.</span><span class="n">numpy</span><span class="p">()</span><span class="o">.</span><span class="n">reshape</span><span class="p">(</span><span class="o">-</span><span class="mi">1</span><span class="p">)</span>
-</span><span id="__span-7-12"><a id="__codelineno-7-12" name="__codelineno-7-12" href="#__codelineno-7-12"></a><span class="n">er_region1</span> <span class="o">=</span> <span class="p">(</span><span class="n">pde_model</span><span class="o">.</span><span class="n">variable_val_dict</span><span class="p">[</span><span class="s2">&quot;psi&quot;</span><span class="p">]</span> <span class="o">/</span> <span class="p">(</span><span class="n">SV</span> <span class="o">*</span> <span class="p">(</span><span class="n">pde_model</span><span class="o">.</span><span class="n">variable_val_dict</span><span class="p">[</span><span class="s2">&quot;sig&quot;</span><span class="p">]</span> <span class="o">+</span> <span class="n">pde_model</span><span class="o">.</span><span class="n">variable_val_dict</span><span class="p">[</span><span class="s2">&quot;sigq&quot;</span><span class="p">])</span><span class="o">**</span><span class="mi">2</span><span class="p">))</span><span class="o">.</span><span class="n">detach</span><span class="p">()</span><span class="o">.</span><span class="n">cpu</span><span class="p">()</span><span class="o">.</span><span class="n">numpy</span><span class="p">()</span><span class="o">.</span><span class="n">reshape</span><span class="p">(</span><span class="o">-</span><span class="mi">1</span><span class="p">)</span>
+</span><span id="__span-7-7"><a id="__codelineno-7-7" name="__codelineno-7-7" href="#__codelineno-7-7"></a><span class="n">q_region1</span> <span class="o">=</span> <span class="n">pde_model</span><span class="o">.</span><span class="n">variable_val_dict</span><span class="p">[</span><span class="s2">"q"</span><span class="p">]</span><span class="o">.</span><span class="n">detach</span><span class="p">()</span><span class="o">.</span><span class="n">cpu</span><span class="p">()</span><span class="o">.</span><span class="n">numpy</span><span class="p">()</span><span class="o">.</span><span class="n">reshape</span><span class="p">(</span><span class="o">-</span><span class="mi">1</span><span class="p">)</span>
+</span><span id="__span-7-8"><a id="__codelineno-7-8" name="__codelineno-7-8" href="#__codelineno-7-8"></a><span class="n">psi_region1</span> <span class="o">=</span> <span class="n">pde_model</span><span class="o">.</span><span class="n">variable_val_dict</span><span class="p">[</span><span class="s2">"psi"</span><span class="p">]</span><span class="o">.</span><span class="n">detach</span><span class="p">()</span><span class="o">.</span><span class="n">cpu</span><span class="p">()</span><span class="o">.</span><span class="n">numpy</span><span class="p">()</span><span class="o">.</span><span class="n">reshape</span><span class="p">(</span><span class="o">-</span><span class="mi">1</span><span class="p">)</span>
+</span><span id="__span-7-9"><a id="__codelineno-7-9" name="__codelineno-7-9" href="#__codelineno-7-9"></a><span class="n">sigq_region1</span> <span class="o">=</span> <span class="n">pde_model</span><span class="o">.</span><span class="n">variable_val_dict</span><span class="p">[</span><span class="s2">"sigq"</span><span class="p">]</span><span class="o">.</span><span class="n">detach</span><span class="p">()</span><span class="o">.</span><span class="n">cpu</span><span class="p">()</span><span class="o">.</span><span class="n">numpy</span><span class="p">()</span><span class="o">.</span><span class="n">reshape</span><span class="p">(</span><span class="o">-</span><span class="mi">1</span><span class="p">)</span>
+</span><span id="__span-7-10"><a id="__codelineno-7-10" name="__codelineno-7-10" href="#__codelineno-7-10"></a><span class="n">esige_region1</span> <span class="o">=</span> <span class="p">(</span><span class="n">SV</span> <span class="o">*</span> <span class="n">pde_model</span><span class="o">.</span><span class="n">variable_val_dict</span><span class="p">[</span><span class="s2">"sige"</span><span class="p">])</span><span class="o">.</span><span class="n">detach</span><span class="p">()</span><span class="o">.</span><span class="n">cpu</span><span class="p">()</span><span class="o">.</span><span class="n">numpy</span><span class="p">()</span><span class="o">.</span><span class="n">reshape</span><span class="p">(</span><span class="o">-</span><span class="mi">1</span><span class="p">)</span>
+</span><span id="__span-7-11"><a id="__codelineno-7-11" name="__codelineno-7-11" href="#__codelineno-7-11"></a><span class="n">emue_region1</span> <span class="o">=</span> <span class="p">(</span><span class="n">SV</span> <span class="o">*</span> <span class="n">pde_model</span><span class="o">.</span><span class="n">variable_val_dict</span><span class="p">[</span><span class="s2">"mue"</span><span class="p">])</span><span class="o">.</span><span class="n">detach</span><span class="p">()</span><span class="o">.</span><span class="n">cpu</span><span class="p">()</span><span class="o">.</span><span class="n">numpy</span><span class="p">()</span><span class="o">.</span><span class="n">reshape</span><span class="p">(</span><span class="o">-</span><span class="mi">1</span><span class="p">)</span>
+</span><span id="__span-7-12"><a id="__codelineno-7-12" name="__codelineno-7-12" href="#__codelineno-7-12"></a><span class="n">er_region1</span> <span class="o">=</span> <span class="p">(</span><span class="n">pde_model</span><span class="o">.</span><span class="n">variable_val_dict</span><span class="p">[</span><span class="s2">"psi"</span><span class="p">]</span> <span class="o">/</span> <span class="p">(</span><span class="n">SV</span> <span class="o">*</span> <span class="p">(</span><span class="n">pde_model</span><span class="o">.</span><span class="n">variable_val_dict</span><span class="p">[</span><span class="s2">"sig"</span><span class="p">]</span> <span class="o">+</span> <span class="n">pde_model</span><span class="o">.</span><span class="n">variable_val_dict</span><span class="p">[</span><span class="s2">"sigq"</span><span class="p">])</span><span class="o">**</span><span class="mi">2</span><span class="p">))</span><span class="o">.</span><span class="n">detach</span><span class="p">()</span><span class="o">.</span><span class="n">cpu</span><span class="p">()</span><span class="o">.</span><span class="n">numpy</span><span class="p">()</span><span class="o">.</span><span class="n">reshape</span><span class="p">(</span><span class="o">-</span><span class="mi">1</span><span class="p">)</span>
 </span><span id="__span-7-13"><a id="__codelineno-7-13" name="__codelineno-7-13" href="#__codelineno-7-13"></a>
-</span><span id="__span-7-14"><a id="__codelineno-7-14" name="__codelineno-7-14" href="#__codelineno-7-14"></a><span class="n">xlabel</span> <span class="o">=</span> <span class="s2">&quot;$\eta$&quot;</span>
+</span><span id="__span-7-14"><a id="__codelineno-7-14" name="__codelineno-7-14" href="#__codelineno-7-14"></a><span class="n">xlabel</span> <span class="o">=</span> <span class="s2">"$\eta$"</span>
 </span><span id="__span-7-15"><a id="__codelineno-7-15" name="__codelineno-7-15" href="#__codelineno-7-15"></a><span class="n">plot_args</span> <span class="o">=</span> <span class="p">[</span>
-</span><span id="__span-7-16"><a id="__codelineno-7-16" name="__codelineno-7-16" href="#__codelineno-7-16"></a>    <span class="p">{</span><span class="s2">&quot;y&quot;</span><span class="p">:</span> <span class="n">q_region1</span><span class="p">,</span> <span class="s2">&quot;ylabel&quot;</span><span class="p">:</span> <span class="sa">r</span><span class="s2">&quot;$q$&quot;</span><span class="p">,</span> <span class="s2">&quot;title&quot;</span><span class="p">:</span> <span class="sa">r</span><span class="s2">&quot;$q$ vs. $\eta$&quot;</span><span class="p">},</span>
-</span><span id="__span-7-17"><a id="__codelineno-7-17" name="__codelineno-7-17" href="#__codelineno-7-17"></a>    <span class="p">{</span><span class="s2">&quot;y&quot;</span><span class="p">:</span> <span class="n">psi_region1</span><span class="p">,</span> <span class="s2">&quot;ylabel&quot;</span><span class="p">:</span> <span class="sa">r</span><span class="s2">&quot;$\psi$&quot;</span><span class="p">,</span> <span class="s2">&quot;title&quot;</span><span class="p">:</span> <span class="sa">r</span><span class="s2">&quot;$\psi$ vs. $\eta$&quot;</span><span class="p">},</span>
-</span><span id="__span-7-18"><a id="__codelineno-7-18" name="__codelineno-7-18" href="#__codelineno-7-18"></a>    <span class="p">{</span><span class="s2">&quot;y&quot;</span><span class="p">:</span> <span class="n">sigq_region1</span><span class="p">,</span> <span class="s2">&quot;ylabel&quot;</span><span class="p">:</span> <span class="sa">r</span><span class="s2">&quot;$\sigma^q$&quot;</span><span class="p">,</span> <span class="s2">&quot;title&quot;</span><span class="p">:</span> <span class="sa">r</span><span class="s2">&quot;$\sigma^q$ vs. $\eta$&quot;</span><span class="p">},</span>
-</span><span id="__span-7-19"><a id="__codelineno-7-19" name="__codelineno-7-19" href="#__codelineno-7-19"></a>    <span class="p">{</span><span class="s2">&quot;y&quot;</span><span class="p">:</span> <span class="n">esige_region1</span><span class="p">,</span> <span class="s2">&quot;ylabel&quot;</span><span class="p">:</span> <span class="sa">r</span><span class="s2">&quot;$\eta\sigma^{\eta}$&quot;</span><span class="p">,</span> <span class="s2">&quot;title&quot;</span><span class="p">:</span> <span class="sa">r</span><span class="s2">&quot;$\eta\sigma^{\eta}$ vs. $\eta$&quot;</span><span class="p">},</span>
-</span><span id="__span-7-20"><a id="__codelineno-7-20" name="__codelineno-7-20" href="#__codelineno-7-20"></a>    <span class="p">{</span><span class="s2">&quot;y&quot;</span><span class="p">:</span> <span class="n">emue_region1</span><span class="p">,</span> <span class="s2">&quot;ylabel&quot;</span><span class="p">:</span> <span class="sa">r</span><span class="s2">&quot;$\eta\mu^{\eta}$&quot;</span><span class="p">,</span> <span class="s2">&quot;title&quot;</span><span class="p">:</span> <span class="sa">r</span><span class="s2">&quot;$\eta\mu^{\eta}$ vs. $\eta$&quot;</span><span class="p">},</span>
-</span><span id="__span-7-21"><a id="__codelineno-7-21" name="__codelineno-7-21" href="#__codelineno-7-21"></a>    <span class="p">{</span><span class="s2">&quot;y&quot;</span><span class="p">:</span> <span class="n">er_region1</span><span class="p">,</span> <span class="s2">&quot;ylabel&quot;</span><span class="p">:</span> <span class="sa">r</span><span class="s2">&quot;$E[dr_t^k-dr_t]/dt$&quot;</span><span class="p">,</span> <span class="s2">&quot;title&quot;</span><span class="p">:</span> <span class="sa">r</span><span class="s2">&quot;$E[dr_t^k-dr_t]/dt$ vs. $\eta$&quot;</span><span class="p">},</span>
+</span><span id="__span-7-16"><a id="__codelineno-7-16" name="__codelineno-7-16" href="#__codelineno-7-16"></a>    <span class="p">{</span><span class="s2">"y"</span><span class="p">:</span> <span class="n">q_region1</span><span class="p">,</span> <span class="s2">"ylabel"</span><span class="p">:</span> <span class="sa">r</span><span class="s2">"$q$"</span><span class="p">,</span> <span class="s2">"title"</span><span class="p">:</span> <span class="sa">r</span><span class="s2">"$q$ vs. $\eta$"</span><span class="p">},</span>
+</span><span id="__span-7-17"><a id="__codelineno-7-17" name="__codelineno-7-17" href="#__codelineno-7-17"></a>    <span class="p">{</span><span class="s2">"y"</span><span class="p">:</span> <span class="n">psi_region1</span><span class="p">,</span> <span class="s2">"ylabel"</span><span class="p">:</span> <span class="sa">r</span><span class="s2">"$\psi$"</span><span class="p">,</span> <span class="s2">"title"</span><span class="p">:</span> <span class="sa">r</span><span class="s2">"$\psi$ vs. $\eta$"</span><span class="p">},</span>
+</span><span id="__span-7-18"><a id="__codelineno-7-18" name="__codelineno-7-18" href="#__codelineno-7-18"></a>    <span class="p">{</span><span class="s2">"y"</span><span class="p">:</span> <span class="n">sigq_region1</span><span class="p">,</span> <span class="s2">"ylabel"</span><span class="p">:</span> <span class="sa">r</span><span class="s2">"$\sigma^q$"</span><span class="p">,</span> <span class="s2">"title"</span><span class="p">:</span> <span class="sa">r</span><span class="s2">"$\sigma^q$ vs. $\eta$"</span><span class="p">},</span>
+</span><span id="__span-7-19"><a id="__codelineno-7-19" name="__codelineno-7-19" href="#__codelineno-7-19"></a>    <span class="p">{</span><span class="s2">"y"</span><span class="p">:</span> <span class="n">esige_region1</span><span class="p">,</span> <span class="s2">"ylabel"</span><span class="p">:</span> <span class="sa">r</span><span class="s2">"$\eta\sigma^{\eta}$"</span><span class="p">,</span> <span class="s2">"title"</span><span class="p">:</span> <span class="sa">r</span><span class="s2">"$\eta\sigma^{\eta}$ vs. $\eta$"</span><span class="p">},</span>
+</span><span id="__span-7-20"><a id="__codelineno-7-20" name="__codelineno-7-20" href="#__codelineno-7-20"></a>    <span class="p">{</span><span class="s2">"y"</span><span class="p">:</span> <span class="n">emue_region1</span><span class="p">,</span> <span class="s2">"ylabel"</span><span class="p">:</span> <span class="sa">r</span><span class="s2">"$\eta\mu^{\eta}$"</span><span class="p">,</span> <span class="s2">"title"</span><span class="p">:</span> <span class="sa">r</span><span class="s2">"$\eta\mu^{\eta}$ vs. $\eta$"</span><span class="p">},</span>
+</span><span id="__span-7-21"><a id="__codelineno-7-21" name="__codelineno-7-21" href="#__codelineno-7-21"></a>    <span class="p">{</span><span class="s2">"y"</span><span class="p">:</span> <span class="n">er_region1</span><span class="p">,</span> <span class="s2">"ylabel"</span><span class="p">:</span> <span class="sa">r</span><span class="s2">"$E[dr_t^k-dr_t]/dt$"</span><span class="p">,</span> <span class="s2">"title"</span><span class="p">:</span> <span class="sa">r</span><span class="s2">"$E[dr_t^k-dr_t]/dt$ vs. $\eta$"</span><span class="p">},</span>
 </span><span id="__span-7-22"><a id="__codelineno-7-22" name="__codelineno-7-22" href="#__codelineno-7-22"></a><span class="p">]</span>
 </span><span id="__span-7-23"><a id="__codelineno-7-23" name="__codelineno-7-23" href="#__codelineno-7-23"></a>
 </span><span id="__span-7-24"><a id="__codelineno-7-24" name="__codelineno-7-24" href="#__codelineno-7-24"></a><span class="n">fig</span><span class="p">,</span> <span class="n">ax</span> <span class="o">=</span> <span class="n">plt</span><span class="o">.</span><span class="n">subplots</span><span class="p">(</span><span class="mi">2</span><span class="p">,</span> <span class="mi">3</span><span class="p">,</span> <span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mi">18</span><span class="p">,</span> <span class="mi">12</span><span class="p">))</span>
@@ -1771,10 +1732,10 @@ q(1)=-\kappa \rho + \sqrt{\kappa^2 \rho^2+1+2 a \kappa}\\
 </span><span id="__span-7-26"><a id="__codelineno-7-26" name="__codelineno-7-26" href="#__codelineno-7-26"></a>    <span class="n">row</span> <span class="o">=</span> <span class="n">i</span> <span class="o">//</span> <span class="mi">3</span>
 </span><span id="__span-7-27"><a id="__codelineno-7-27" name="__codelineno-7-27" href="#__codelineno-7-27"></a>    <span class="n">col</span> <span class="o">=</span> <span class="n">i</span> <span class="o">%</span> <span class="mi">3</span>
 </span><span id="__span-7-28"><a id="__codelineno-7-28" name="__codelineno-7-28" href="#__codelineno-7-28"></a>    <span class="n">curr_ax</span> <span class="o">=</span> <span class="n">ax</span><span class="p">[</span><span class="n">row</span><span class="p">,</span> <span class="n">col</span><span class="p">]</span>
-</span><span id="__span-7-29"><a id="__codelineno-7-29" name="__codelineno-7-29" href="#__codelineno-7-29"></a>    <span class="n">curr_ax</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">x_plot</span><span class="p">,</span> <span class="n">plot_arg</span><span class="p">[</span><span class="s2">&quot;y&quot;</span><span class="p">])</span>
+</span><span id="__span-7-29"><a id="__codelineno-7-29" name="__codelineno-7-29" href="#__codelineno-7-29"></a>    <span class="n">curr_ax</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">x_plot</span><span class="p">,</span> <span class="n">plot_arg</span><span class="p">[</span><span class="s2">"y"</span><span class="p">])</span>
 </span><span id="__span-7-30"><a id="__codelineno-7-30" name="__codelineno-7-30" href="#__codelineno-7-30"></a>    <span class="n">curr_ax</span><span class="o">.</span><span class="n">set_xlabel</span><span class="p">(</span><span class="n">xlabel</span><span class="p">)</span>
-</span><span id="__span-7-31"><a id="__codelineno-7-31" name="__codelineno-7-31" href="#__codelineno-7-31"></a>    <span class="n">curr_ax</span><span class="o">.</span><span class="n">set_ylabel</span><span class="p">(</span><span class="n">plot_arg</span><span class="p">[</span><span class="s2">&quot;ylabel&quot;</span><span class="p">])</span>
-</span><span id="__span-7-32"><a id="__codelineno-7-32" name="__codelineno-7-32" href="#__codelineno-7-32"></a>    <span class="n">curr_ax</span><span class="o">.</span><span class="n">set_title</span><span class="p">(</span><span class="n">plot_arg</span><span class="p">[</span><span class="s2">&quot;title&quot;</span><span class="p">])</span>
+</span><span id="__span-7-31"><a id="__codelineno-7-31" name="__codelineno-7-31" href="#__codelineno-7-31"></a>    <span class="n">curr_ax</span><span class="o">.</span><span class="n">set_ylabel</span><span class="p">(</span><span class="n">plot_arg</span><span class="p">[</span><span class="s2">"ylabel"</span><span class="p">])</span>
+</span><span id="__span-7-32"><a id="__codelineno-7-32" name="__codelineno-7-32" href="#__codelineno-7-32"></a>    <span class="n">curr_ax</span><span class="o">.</span><span class="n">set_title</span><span class="p">(</span><span class="n">plot_arg</span><span class="p">[</span><span class="s2">"title"</span><span class="p">])</span>
 </span><span id="__span-7-33"><a id="__codelineno-7-33" name="__codelineno-7-33" href="#__codelineno-7-33"></a><span class="n">plt</span><span class="o">.</span><span class="n">tight_layout</span><span class="p">()</span>
 </span><span id="__span-7-34"><a id="__codelineno-7-34" name="__codelineno-7-34" href="#__codelineno-7-34"></a><span class="n">plt</span><span class="o">.</span><span class="n">show</span><span class="p">()</span>
 </span></code></pre></div></p>
@@ -1782,35 +1743,35 @@ q(1)=-\kappa \rho + \sqrt{\kappa^2 \rho^2+1+2 a \kappa}\\
 <li>
 <p>Solve for region 2.
 <div class="language-py highlight"><pre><span></span><code><span id="__span-8-1"><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a><span class="n">set_seeds</span><span class="p">(</span><span class="mi">0</span><span class="p">)</span>
-</span><span id="__span-8-2"><a id="__codelineno-8-2" name="__codelineno-8-2" href="#__codelineno-8-2"></a><span class="n">pde_model</span> <span class="o">=</span> <span class="n">PDEModel</span><span class="p">(</span><span class="s2">&quot;BruSan14_log_utility&quot;</span><span class="p">,</span> <span class="p">{</span><span class="s2">&quot;sampling_method&quot;</span><span class="p">:</span> <span class="n">SamplingMethod</span><span class="o">.</span><span class="n">FixedGrid</span><span class="p">,</span> <span class="s2">&quot;batch_size&quot;</span><span class="p">:</span> <span class="mi">1000</span><span class="p">,</span>
-</span><span id="__span-8-3"><a id="__codelineno-8-3" name="__codelineno-8-3" href="#__codelineno-8-3"></a>    <span class="s2">&quot;num_epochs&quot;</span><span class="p">:</span> <span class="mi">2000</span><span class="p">,</span> <span class="s2">&quot;loss_log_interval&quot;</span><span class="p">:</span> <span class="mi">100</span><span class="p">,</span> <span class="s2">&quot;optimizer_type&quot;</span><span class="p">:</span> <span class="n">OptimizerType</span><span class="o">.</span><span class="n">Adam</span><span class="p">},</span> <span class="n">latex_var_mapping</span><span class="o">=</span><span class="n">latex_var_mapping</span><span class="p">)</span>
-</span><span id="__span-8-4"><a id="__codelineno-8-4" name="__codelineno-8-4" href="#__codelineno-8-4"></a><span class="n">pde_model</span><span class="o">.</span><span class="n">set_state</span><span class="p">([</span><span class="s2">&quot;e&quot;</span><span class="p">],</span> <span class="p">{</span><span class="s2">&quot;e&quot;</span><span class="p">:</span> <span class="p">[</span><span class="mf">0.001</span><span class="p">,</span> <span class="mf">0.999</span><span class="p">]})</span>
-</span><span id="__span-8-5"><a id="__codelineno-8-5" name="__codelineno-8-5" href="#__codelineno-8-5"></a><span class="n">pde_model</span><span class="o">.</span><span class="n">add_endogs</span><span class="p">([</span><span class="s2">&quot;q&quot;</span><span class="p">],</span> <span class="n">configs</span><span class="o">=</span><span class="p">{</span>
-</span><span id="__span-8-6"><a id="__codelineno-8-6" name="__codelineno-8-6" href="#__codelineno-8-6"></a>    <span class="s2">&quot;q&quot;</span><span class="p">:</span> <span class="p">{</span>
-</span><span id="__span-8-7"><a id="__codelineno-8-7" name="__codelineno-8-7" href="#__codelineno-8-7"></a>        <span class="s2">&quot;positive&quot;</span><span class="p">:</span> <span class="kc">True</span><span class="p">,</span>
-</span><span id="__span-8-8"><a id="__codelineno-8-8" name="__codelineno-8-8" href="#__codelineno-8-8"></a>        <span class="s2">&quot;activation_type&quot;</span><span class="p">:</span> <span class="n">ActivationType</span><span class="o">.</span><span class="n">SiLU</span><span class="p">,</span>
+</span><span id="__span-8-2"><a id="__codelineno-8-2" name="__codelineno-8-2" href="#__codelineno-8-2"></a><span class="n">pde_model</span> <span class="o">=</span> <span class="n">PDEModel</span><span class="p">(</span><span class="s2">"BruSan14_log_utility"</span><span class="p">,</span> <span class="p">{</span><span class="s2">"sampling_method"</span><span class="p">:</span> <span class="n">SamplingMethod</span><span class="o">.</span><span class="n">FixedGrid</span><span class="p">,</span> <span class="s2">"batch_size"</span><span class="p">:</span> <span class="mi">1000</span><span class="p">,</span>
+</span><span id="__span-8-3"><a id="__codelineno-8-3" name="__codelineno-8-3" href="#__codelineno-8-3"></a>    <span class="s2">"num_epochs"</span><span class="p">:</span> <span class="mi">2000</span><span class="p">,</span> <span class="s2">"loss_log_interval"</span><span class="p">:</span> <span class="mi">100</span><span class="p">,</span> <span class="s2">"optimizer_type"</span><span class="p">:</span> <span class="n">OptimizerType</span><span class="o">.</span><span class="n">Adam</span><span class="p">},</span> <span class="n">latex_var_mapping</span><span class="o">=</span><span class="n">latex_var_mapping</span><span class="p">)</span>
+</span><span id="__span-8-4"><a id="__codelineno-8-4" name="__codelineno-8-4" href="#__codelineno-8-4"></a><span class="n">pde_model</span><span class="o">.</span><span class="n">set_state</span><span class="p">([</span><span class="s2">"e"</span><span class="p">],</span> <span class="p">{</span><span class="s2">"e"</span><span class="p">:</span> <span class="p">[</span><span class="mf">0.001</span><span class="p">,</span> <span class="mf">0.999</span><span class="p">]})</span>
+</span><span id="__span-8-5"><a id="__codelineno-8-5" name="__codelineno-8-5" href="#__codelineno-8-5"></a><span class="n">pde_model</span><span class="o">.</span><span class="n">add_endogs</span><span class="p">([</span><span class="s2">"q"</span><span class="p">],</span> <span class="n">configs</span><span class="o">=</span><span class="p">{</span>
+</span><span id="__span-8-6"><a id="__codelineno-8-6" name="__codelineno-8-6" href="#__codelineno-8-6"></a>    <span class="s2">"q"</span><span class="p">:</span> <span class="p">{</span>
+</span><span id="__span-8-7"><a id="__codelineno-8-7" name="__codelineno-8-7" href="#__codelineno-8-7"></a>        <span class="s2">"positive"</span><span class="p">:</span> <span class="kc">True</span><span class="p">,</span>
+</span><span id="__span-8-8"><a id="__codelineno-8-8" name="__codelineno-8-8" href="#__codelineno-8-8"></a>        <span class="s2">"activation_type"</span><span class="p">:</span> <span class="n">ActivationType</span><span class="o">.</span><span class="n">SiLU</span><span class="p">,</span>
 </span><span id="__span-8-9"><a id="__codelineno-8-9" name="__codelineno-8-9" href="#__codelineno-8-9"></a>    <span class="p">}</span>
 </span><span id="__span-8-10"><a id="__codelineno-8-10" name="__codelineno-8-10" href="#__codelineno-8-10"></a><span class="p">})</span>
 </span><span id="__span-8-11"><a id="__codelineno-8-11" name="__codelineno-8-11" href="#__codelineno-8-11"></a><span class="n">pde_model</span><span class="o">.</span><span class="n">add_params</span><span class="p">({</span>
-</span><span id="__span-8-12"><a id="__codelineno-8-12" name="__codelineno-8-12" href="#__codelineno-8-12"></a>    <span class="s2">&quot;sig&quot;</span><span class="p">:</span> <span class="mf">.1</span><span class="p">,</span>
-</span><span id="__span-8-13"><a id="__codelineno-8-13" name="__codelineno-8-13" href="#__codelineno-8-13"></a>    <span class="s2">&quot;deltae&quot;</span><span class="p">:</span> <span class="mf">.05</span><span class="p">,</span>
-</span><span id="__span-8-14"><a id="__codelineno-8-14" name="__codelineno-8-14" href="#__codelineno-8-14"></a>    <span class="s2">&quot;deltah&quot;</span><span class="p">:</span> <span class="mf">.05</span><span class="p">,</span>
-</span><span id="__span-8-15"><a id="__codelineno-8-15" name="__codelineno-8-15" href="#__codelineno-8-15"></a>    <span class="s2">&quot;rho&quot;</span><span class="p">:</span> <span class="mf">.06</span><span class="p">,</span>
-</span><span id="__span-8-16"><a id="__codelineno-8-16" name="__codelineno-8-16" href="#__codelineno-8-16"></a>    <span class="s2">&quot;r&quot;</span><span class="p">:</span> <span class="mf">.05</span><span class="p">,</span>
-</span><span id="__span-8-17"><a id="__codelineno-8-17" name="__codelineno-8-17" href="#__codelineno-8-17"></a>    <span class="s2">&quot;a&quot;</span><span class="p">:</span> <span class="mf">.11</span><span class="p">,</span>
-</span><span id="__span-8-18"><a id="__codelineno-8-18" name="__codelineno-8-18" href="#__codelineno-8-18"></a>    <span class="s2">&quot;ah&quot;</span><span class="p">:</span> <span class="mf">.07</span><span class="p">,</span>
-</span><span id="__span-8-19"><a id="__codelineno-8-19" name="__codelineno-8-19" href="#__codelineno-8-19"></a>    <span class="s2">&quot;kappa&quot;</span><span class="p">:</span> <span class="mi">2</span><span class="p">,</span>
+</span><span id="__span-8-12"><a id="__codelineno-8-12" name="__codelineno-8-12" href="#__codelineno-8-12"></a>    <span class="s2">"sig"</span><span class="p">:</span> <span class="mf">.1</span><span class="p">,</span>
+</span><span id="__span-8-13"><a id="__codelineno-8-13" name="__codelineno-8-13" href="#__codelineno-8-13"></a>    <span class="s2">"deltae"</span><span class="p">:</span> <span class="mf">.05</span><span class="p">,</span>
+</span><span id="__span-8-14"><a id="__codelineno-8-14" name="__codelineno-8-14" href="#__codelineno-8-14"></a>    <span class="s2">"deltah"</span><span class="p">:</span> <span class="mf">.05</span><span class="p">,</span>
+</span><span id="__span-8-15"><a id="__codelineno-8-15" name="__codelineno-8-15" href="#__codelineno-8-15"></a>    <span class="s2">"rho"</span><span class="p">:</span> <span class="mf">.06</span><span class="p">,</span>
+</span><span id="__span-8-16"><a id="__codelineno-8-16" name="__codelineno-8-16" href="#__codelineno-8-16"></a>    <span class="s2">"r"</span><span class="p">:</span> <span class="mf">.05</span><span class="p">,</span>
+</span><span id="__span-8-17"><a id="__codelineno-8-17" name="__codelineno-8-17" href="#__codelineno-8-17"></a>    <span class="s2">"a"</span><span class="p">:</span> <span class="mf">.11</span><span class="p">,</span>
+</span><span id="__span-8-18"><a id="__codelineno-8-18" name="__codelineno-8-18" href="#__codelineno-8-18"></a>    <span class="s2">"ah"</span><span class="p">:</span> <span class="mf">.07</span><span class="p">,</span>
+</span><span id="__span-8-19"><a id="__codelineno-8-19" name="__codelineno-8-19" href="#__codelineno-8-19"></a>    <span class="s2">"kappa"</span><span class="p">:</span> <span class="mi">2</span><span class="p">,</span>
 </span><span id="__span-8-20"><a id="__codelineno-8-20" name="__codelineno-8-20" href="#__codelineno-8-20"></a><span class="p">})</span>
 </span><span id="__span-8-21"><a id="__codelineno-8-21" name="__codelineno-8-21" href="#__codelineno-8-21"></a>
-</span><span id="__span-8-22"><a id="__codelineno-8-22" name="__codelineno-8-22" href="#__codelineno-8-22"></a><span class="n">pde_model</span><span class="o">.</span><span class="n">add_equation</span><span class="p">(</span><span class="sa">r</span><span class="s2">&quot;$\iota = \frac{q^2-1}{ 2 * \kappa}$&quot;</span><span class="p">)</span>
-</span><span id="__span-8-23"><a id="__codelineno-8-23" name="__codelineno-8-23" href="#__codelineno-8-23"></a><span class="n">pde_model</span><span class="o">.</span><span class="n">add_equation</span><span class="p">(</span><span class="sa">r</span><span class="s2">&quot;$\sigma_t^q = \frac{\sigma}{1 - \frac</span><span class="si">{1}{q}</span><span class="s2"> * \frac{\partial q}{\partial \eta} * (1 - \eta)} - \sigma$&quot;</span><span class="p">)</span>
-</span><span id="__span-8-24"><a id="__codelineno-8-24" name="__codelineno-8-24" href="#__codelineno-8-24"></a><span class="n">pde_model</span><span class="o">.</span><span class="n">add_equation</span><span class="p">(</span><span class="sa">r</span><span class="s2">&quot;$\sigma_t^\eta = \frac{1 - \eta}{\eta} * (\sigma + \sigma_t^q)$&quot;</span><span class="p">)</span>
-</span><span id="__span-8-25"><a id="__codelineno-8-25" name="__codelineno-8-25" href="#__codelineno-8-25"></a><span class="n">pde_model</span><span class="o">.</span><span class="n">add_equation</span><span class="p">(</span><span class="sa">r</span><span class="s2">&quot;$\mu_t^\eta = (\sigma_t^\eta)^2 + \frac{a - \iota}</span><span class="si">{q}</span><span class="s2"> - \rho$&quot;</span><span class="p">)</span>
+</span><span id="__span-8-22"><a id="__codelineno-8-22" name="__codelineno-8-22" href="#__codelineno-8-22"></a><span class="n">pde_model</span><span class="o">.</span><span class="n">add_equation</span><span class="p">(</span><span class="sa">r</span><span class="s2">"$\iota = \frac{q^2-1}{ 2 * \kappa}$"</span><span class="p">)</span>
+</span><span id="__span-8-23"><a id="__codelineno-8-23" name="__codelineno-8-23" href="#__codelineno-8-23"></a><span class="n">pde_model</span><span class="o">.</span><span class="n">add_equation</span><span class="p">(</span><span class="sa">r</span><span class="s2">"$\sigma_t^q = \frac{\sigma}{1 - \frac</span><span class="si">{1}{q}</span><span class="s2"> * \frac{\partial q}{\partial \eta} * (1 - \eta)} - \sigma$"</span><span class="p">)</span>
+</span><span id="__span-8-24"><a id="__codelineno-8-24" name="__codelineno-8-24" href="#__codelineno-8-24"></a><span class="n">pde_model</span><span class="o">.</span><span class="n">add_equation</span><span class="p">(</span><span class="sa">r</span><span class="s2">"$\sigma_t^\eta = \frac{1 - \eta}{\eta} * (\sigma + \sigma_t^q)$"</span><span class="p">)</span>
+</span><span id="__span-8-25"><a id="__codelineno-8-25" name="__codelineno-8-25" href="#__codelineno-8-25"></a><span class="n">pde_model</span><span class="o">.</span><span class="n">add_equation</span><span class="p">(</span><span class="sa">r</span><span class="s2">"$\mu_t^\eta = (\sigma_t^\eta)^2 + \frac{a - \iota}</span><span class="si">{q}</span><span class="s2"> - \rho$"</span><span class="p">)</span>
 </span><span id="__span-8-26"><a id="__codelineno-8-26" name="__codelineno-8-26" href="#__codelineno-8-26"></a>
-</span><span id="__span-8-27"><a id="__codelineno-8-27" name="__codelineno-8-27" href="#__codelineno-8-27"></a><span class="n">pde_model</span><span class="o">.</span><span class="n">add_endog_equation</span><span class="p">(</span><span class="sa">r</span><span class="s2">&quot;$(r*(1-\eta) + \rho * \eta) * q = a - \iota$&quot;</span><span class="p">,</span> <span class="n">loss_reduction</span><span class="o">=</span><span class="n">LossReductionMethod</span><span class="o">.</span><span class="n">SSE</span><span class="p">)</span>
+</span><span id="__span-8-27"><a id="__codelineno-8-27" name="__codelineno-8-27" href="#__codelineno-8-27"></a><span class="n">pde_model</span><span class="o">.</span><span class="n">add_endog_equation</span><span class="p">(</span><span class="sa">r</span><span class="s2">"$(r*(1-\eta) + \rho * \eta) * q = a - \iota$"</span><span class="p">,</span> <span class="n">loss_reduction</span><span class="o">=</span><span class="n">LossReductionMethod</span><span class="o">.</span><span class="n">SSE</span><span class="p">)</span>
 </span><span id="__span-8-28"><a id="__codelineno-8-28" name="__codelineno-8-28" href="#__codelineno-8-28"></a>
-</span><span id="__span-8-29"><a id="__codelineno-8-29" name="__codelineno-8-29" href="#__codelineno-8-29"></a><span class="n">pde_model</span><span class="o">.</span><span class="n">train_model</span><span class="p">(</span><span class="s2">&quot;./models/BruSan14_log_utility_relu_split&quot;</span><span class="p">,</span> <span class="s2">&quot;region2.pt&quot;</span><span class="p">,</span> <span class="kc">True</span><span class="p">)</span>
-</span><span id="__span-8-30"><a id="__codelineno-8-30" name="__codelineno-8-30" href="#__codelineno-8-30"></a><span class="n">pde_model</span><span class="o">.</span><span class="n">load_model</span><span class="p">(</span><span class="n">torch</span><span class="o">.</span><span class="n">load</span><span class="p">(</span><span class="s2">&quot;./models/BruSan14_log_utility_relu_split/region2_best.pt&quot;</span><span class="p">))</span>
+</span><span id="__span-8-29"><a id="__codelineno-8-29" name="__codelineno-8-29" href="#__codelineno-8-29"></a><span class="n">pde_model</span><span class="o">.</span><span class="n">train_model</span><span class="p">(</span><span class="s2">"./models/BruSan14_log_utility_relu_split"</span><span class="p">,</span> <span class="s2">"region2.pt"</span><span class="p">,</span> <span class="kc">True</span><span class="p">)</span>
+</span><span id="__span-8-30"><a id="__codelineno-8-30" name="__codelineno-8-30" href="#__codelineno-8-30"></a><span class="n">pde_model</span><span class="o">.</span><span class="n">load_model</span><span class="p">(</span><span class="n">torch</span><span class="o">.</span><span class="n">load</span><span class="p">(</span><span class="s2">"./models/BruSan14_log_utility_relu_split/region2_best.pt"</span><span class="p">))</span>
 </span><span id="__span-8-31"><a id="__codelineno-8-31" name="__codelineno-8-31" href="#__codelineno-8-31"></a><span class="n">pde_model</span><span class="o">.</span><span class="n">eval_model</span><span class="p">(</span><span class="kc">True</span><span class="p">)</span>
 </span></code></pre></div></p>
 </li>
@@ -1822,20 +1783,20 @@ q(1)=-\kappa \rho + \sqrt{\kappa^2 \rho^2+1+2 a \kappa}\\
 </span><span id="__span-9-4"><a id="__codelineno-9-4" name="__codelineno-9-4" href="#__codelineno-9-4"></a><span class="k">for</span> <span class="n">i</span><span class="p">,</span> <span class="n">sv_name</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="n">pde_model</span><span class="o">.</span><span class="n">state_variables</span><span class="p">):</span>
 </span><span id="__span-9-5"><a id="__codelineno-9-5" name="__codelineno-9-5" href="#__codelineno-9-5"></a>    <span class="n">pde_model</span><span class="o">.</span><span class="n">variable_val_dict</span><span class="p">[</span><span class="n">sv_name</span><span class="p">]</span> <span class="o">=</span> <span class="n">SV</span><span class="p">[:,</span> <span class="n">i</span><span class="p">:</span><span class="n">i</span><span class="o">+</span><span class="mi">1</span><span class="p">]</span>
 </span><span id="__span-9-6"><a id="__codelineno-9-6" name="__codelineno-9-6" href="#__codelineno-9-6"></a><span class="n">pde_model</span><span class="o">.</span><span class="n">update_variables</span><span class="p">(</span><span class="n">SV</span><span class="p">)</span>
-</span><span id="__span-9-7"><a id="__codelineno-9-7" name="__codelineno-9-7" href="#__codelineno-9-7"></a><span class="n">q_region2</span> <span class="o">=</span> <span class="n">pde_model</span><span class="o">.</span><span class="n">variable_val_dict</span><span class="p">[</span><span class="s2">&quot;q&quot;</span><span class="p">]</span><span class="o">.</span><span class="n">detach</span><span class="p">()</span><span class="o">.</span><span class="n">cpu</span><span class="p">()</span><span class="o">.</span><span class="n">numpy</span><span class="p">()</span><span class="o">.</span><span class="n">reshape</span><span class="p">(</span><span class="o">-</span><span class="mi">1</span><span class="p">)</span>
-</span><span id="__span-9-8"><a id="__codelineno-9-8" name="__codelineno-9-8" href="#__codelineno-9-8"></a><span class="n">sigq_region2</span> <span class="o">=</span> <span class="n">pde_model</span><span class="o">.</span><span class="n">variable_val_dict</span><span class="p">[</span><span class="s2">&quot;sigq&quot;</span><span class="p">]</span><span class="o">.</span><span class="n">detach</span><span class="p">()</span><span class="o">.</span><span class="n">cpu</span><span class="p">()</span><span class="o">.</span><span class="n">numpy</span><span class="p">()</span><span class="o">.</span><span class="n">reshape</span><span class="p">(</span><span class="o">-</span><span class="mi">1</span><span class="p">)</span>
-</span><span id="__span-9-9"><a id="__codelineno-9-9" name="__codelineno-9-9" href="#__codelineno-9-9"></a><span class="n">esige_region2</span> <span class="o">=</span> <span class="p">(</span><span class="n">SV</span> <span class="o">*</span> <span class="n">pde_model</span><span class="o">.</span><span class="n">variable_val_dict</span><span class="p">[</span><span class="s2">&quot;sige&quot;</span><span class="p">])</span><span class="o">.</span><span class="n">detach</span><span class="p">()</span><span class="o">.</span><span class="n">cpu</span><span class="p">()</span><span class="o">.</span><span class="n">numpy</span><span class="p">()</span><span class="o">.</span><span class="n">reshape</span><span class="p">(</span><span class="o">-</span><span class="mi">1</span><span class="p">)</span>
-</span><span id="__span-9-10"><a id="__codelineno-9-10" name="__codelineno-9-10" href="#__codelineno-9-10"></a><span class="n">emue_region2</span> <span class="o">=</span> <span class="p">(</span><span class="n">SV</span> <span class="o">*</span> <span class="n">pde_model</span><span class="o">.</span><span class="n">variable_val_dict</span><span class="p">[</span><span class="s2">&quot;mue&quot;</span><span class="p">])</span><span class="o">.</span><span class="n">detach</span><span class="p">()</span><span class="o">.</span><span class="n">cpu</span><span class="p">()</span><span class="o">.</span><span class="n">numpy</span><span class="p">()</span><span class="o">.</span><span class="n">reshape</span><span class="p">(</span><span class="o">-</span><span class="mi">1</span><span class="p">)</span>
-</span><span id="__span-9-11"><a id="__codelineno-9-11" name="__codelineno-9-11" href="#__codelineno-9-11"></a><span class="n">er_region2</span> <span class="o">=</span> <span class="p">(</span><span class="mi">1</span> <span class="o">/</span> <span class="p">(</span><span class="n">SV</span> <span class="o">*</span> <span class="p">(</span><span class="n">pde_model</span><span class="o">.</span><span class="n">variable_val_dict</span><span class="p">[</span><span class="s2">&quot;sig&quot;</span><span class="p">]</span> <span class="o">+</span> <span class="n">pde_model</span><span class="o">.</span><span class="n">variable_val_dict</span><span class="p">[</span><span class="s2">&quot;sigq&quot;</span><span class="p">])</span><span class="o">**</span><span class="mi">2</span><span class="p">))</span><span class="o">.</span><span class="n">detach</span><span class="p">()</span><span class="o">.</span><span class="n">cpu</span><span class="p">()</span><span class="o">.</span><span class="n">numpy</span><span class="p">()</span><span class="o">.</span><span class="n">reshape</span><span class="p">(</span><span class="o">-</span><span class="mi">1</span><span class="p">)</span>
+</span><span id="__span-9-7"><a id="__codelineno-9-7" name="__codelineno-9-7" href="#__codelineno-9-7"></a><span class="n">q_region2</span> <span class="o">=</span> <span class="n">pde_model</span><span class="o">.</span><span class="n">variable_val_dict</span><span class="p">[</span><span class="s2">"q"</span><span class="p">]</span><span class="o">.</span><span class="n">detach</span><span class="p">()</span><span class="o">.</span><span class="n">cpu</span><span class="p">()</span><span class="o">.</span><span class="n">numpy</span><span class="p">()</span><span class="o">.</span><span class="n">reshape</span><span class="p">(</span><span class="o">-</span><span class="mi">1</span><span class="p">)</span>
+</span><span id="__span-9-8"><a id="__codelineno-9-8" name="__codelineno-9-8" href="#__codelineno-9-8"></a><span class="n">sigq_region2</span> <span class="o">=</span> <span class="n">pde_model</span><span class="o">.</span><span class="n">variable_val_dict</span><span class="p">[</span><span class="s2">"sigq"</span><span class="p">]</span><span class="o">.</span><span class="n">detach</span><span class="p">()</span><span class="o">.</span><span class="n">cpu</span><span class="p">()</span><span class="o">.</span><span class="n">numpy</span><span class="p">()</span><span class="o">.</span><span class="n">reshape</span><span class="p">(</span><span class="o">-</span><span class="mi">1</span><span class="p">)</span>
+</span><span id="__span-9-9"><a id="__codelineno-9-9" name="__codelineno-9-9" href="#__codelineno-9-9"></a><span class="n">esige_region2</span> <span class="o">=</span> <span class="p">(</span><span class="n">SV</span> <span class="o">*</span> <span class="n">pde_model</span><span class="o">.</span><span class="n">variable_val_dict</span><span class="p">[</span><span class="s2">"sige"</span><span class="p">])</span><span class="o">.</span><span class="n">detach</span><span class="p">()</span><span class="o">.</span><span class="n">cpu</span><span class="p">()</span><span class="o">.</span><span class="n">numpy</span><span class="p">()</span><span class="o">.</span><span class="n">reshape</span><span class="p">(</span><span class="o">-</span><span class="mi">1</span><span class="p">)</span>
+</span><span id="__span-9-10"><a id="__codelineno-9-10" name="__codelineno-9-10" href="#__codelineno-9-10"></a><span class="n">emue_region2</span> <span class="o">=</span> <span class="p">(</span><span class="n">SV</span> <span class="o">*</span> <span class="n">pde_model</span><span class="o">.</span><span class="n">variable_val_dict</span><span class="p">[</span><span class="s2">"mue"</span><span class="p">])</span><span class="o">.</span><span class="n">detach</span><span class="p">()</span><span class="o">.</span><span class="n">cpu</span><span class="p">()</span><span class="o">.</span><span class="n">numpy</span><span class="p">()</span><span class="o">.</span><span class="n">reshape</span><span class="p">(</span><span class="o">-</span><span class="mi">1</span><span class="p">)</span>
+</span><span id="__span-9-11"><a id="__codelineno-9-11" name="__codelineno-9-11" href="#__codelineno-9-11"></a><span class="n">er_region2</span> <span class="o">=</span> <span class="p">(</span><span class="mi">1</span> <span class="o">/</span> <span class="p">(</span><span class="n">SV</span> <span class="o">*</span> <span class="p">(</span><span class="n">pde_model</span><span class="o">.</span><span class="n">variable_val_dict</span><span class="p">[</span><span class="s2">"sig"</span><span class="p">]</span> <span class="o">+</span> <span class="n">pde_model</span><span class="o">.</span><span class="n">variable_val_dict</span><span class="p">[</span><span class="s2">"sigq"</span><span class="p">])</span><span class="o">**</span><span class="mi">2</span><span class="p">))</span><span class="o">.</span><span class="n">detach</span><span class="p">()</span><span class="o">.</span><span class="n">cpu</span><span class="p">()</span><span class="o">.</span><span class="n">numpy</span><span class="p">()</span><span class="o">.</span><span class="n">reshape</span><span class="p">(</span><span class="o">-</span><span class="mi">1</span><span class="p">)</span>
 </span><span id="__span-9-12"><a id="__codelineno-9-12" name="__codelineno-9-12" href="#__codelineno-9-12"></a>
-</span><span id="__span-9-13"><a id="__codelineno-9-13" name="__codelineno-9-13" href="#__codelineno-9-13"></a><span class="n">xlabel</span> <span class="o">=</span> <span class="s2">&quot;$\eta$&quot;</span>
+</span><span id="__span-9-13"><a id="__codelineno-9-13" name="__codelineno-9-13" href="#__codelineno-9-13"></a><span class="n">xlabel</span> <span class="o">=</span> <span class="s2">"$\eta$"</span>
 </span><span id="__span-9-14"><a id="__codelineno-9-14" name="__codelineno-9-14" href="#__codelineno-9-14"></a><span class="n">plot_args</span> <span class="o">=</span> <span class="p">[</span>
-</span><span id="__span-9-15"><a id="__codelineno-9-15" name="__codelineno-9-15" href="#__codelineno-9-15"></a>    <span class="p">{</span><span class="s2">&quot;y&quot;</span><span class="p">:</span> <span class="n">q_region2</span><span class="p">,</span> <span class="s2">&quot;ylabel&quot;</span><span class="p">:</span> <span class="sa">r</span><span class="s2">&quot;$q$&quot;</span><span class="p">,</span> <span class="s2">&quot;title&quot;</span><span class="p">:</span> <span class="sa">r</span><span class="s2">&quot;$q$ vs. $\eta$&quot;</span><span class="p">},</span>
-</span><span id="__span-9-16"><a id="__codelineno-9-16" name="__codelineno-9-16" href="#__codelineno-9-16"></a>    <span class="p">{</span><span class="s2">&quot;y&quot;</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">ones_like</span><span class="p">(</span><span class="n">x_plot</span><span class="p">),</span> <span class="s2">&quot;ylabel&quot;</span><span class="p">:</span> <span class="sa">r</span><span class="s2">&quot;$\psi$&quot;</span><span class="p">,</span> <span class="s2">&quot;title&quot;</span><span class="p">:</span> <span class="sa">r</span><span class="s2">&quot;$\psi$ vs. $\eta$&quot;</span><span class="p">},</span>
-</span><span id="__span-9-17"><a id="__codelineno-9-17" name="__codelineno-9-17" href="#__codelineno-9-17"></a>    <span class="p">{</span><span class="s2">&quot;y&quot;</span><span class="p">:</span> <span class="n">sigq_region2</span><span class="p">,</span> <span class="s2">&quot;ylabel&quot;</span><span class="p">:</span> <span class="sa">r</span><span class="s2">&quot;$\sigma^q$&quot;</span><span class="p">,</span> <span class="s2">&quot;title&quot;</span><span class="p">:</span> <span class="sa">r</span><span class="s2">&quot;$\sigma^q$ vs. $\eta$&quot;</span><span class="p">},</span>
-</span><span id="__span-9-18"><a id="__codelineno-9-18" name="__codelineno-9-18" href="#__codelineno-9-18"></a>    <span class="p">{</span><span class="s2">&quot;y&quot;</span><span class="p">:</span> <span class="n">esige_region2</span><span class="p">,</span> <span class="s2">&quot;ylabel&quot;</span><span class="p">:</span> <span class="sa">r</span><span class="s2">&quot;$\eta\sigma^{\eta}$&quot;</span><span class="p">,</span> <span class="s2">&quot;title&quot;</span><span class="p">:</span> <span class="sa">r</span><span class="s2">&quot;$\eta\sigma^{\eta}$ vs. $\eta$&quot;</span><span class="p">},</span>
-</span><span id="__span-9-19"><a id="__codelineno-9-19" name="__codelineno-9-19" href="#__codelineno-9-19"></a>    <span class="p">{</span><span class="s2">&quot;y&quot;</span><span class="p">:</span> <span class="n">emue_region2</span><span class="p">,</span> <span class="s2">&quot;ylabel&quot;</span><span class="p">:</span> <span class="sa">r</span><span class="s2">&quot;$\eta\mu^{\eta}$&quot;</span><span class="p">,</span> <span class="s2">&quot;title&quot;</span><span class="p">:</span> <span class="sa">r</span><span class="s2">&quot;$\eta\mu^{\eta}$ vs. $\eta$&quot;</span><span class="p">},</span>
-</span><span id="__span-9-20"><a id="__codelineno-9-20" name="__codelineno-9-20" href="#__codelineno-9-20"></a>    <span class="p">{</span><span class="s2">&quot;y&quot;</span><span class="p">:</span> <span class="n">er_region2</span><span class="p">,</span> <span class="s2">&quot;ylabel&quot;</span><span class="p">:</span> <span class="sa">r</span><span class="s2">&quot;$E[dr_t^k-dr_t]/dt$&quot;</span><span class="p">,</span> <span class="s2">&quot;title&quot;</span><span class="p">:</span> <span class="sa">r</span><span class="s2">&quot;$E[dr_t^k-dr_t]/dt$ vs. $\eta$&quot;</span><span class="p">},</span>
+</span><span id="__span-9-15"><a id="__codelineno-9-15" name="__codelineno-9-15" href="#__codelineno-9-15"></a>    <span class="p">{</span><span class="s2">"y"</span><span class="p">:</span> <span class="n">q_region2</span><span class="p">,</span> <span class="s2">"ylabel"</span><span class="p">:</span> <span class="sa">r</span><span class="s2">"$q$"</span><span class="p">,</span> <span class="s2">"title"</span><span class="p">:</span> <span class="sa">r</span><span class="s2">"$q$ vs. $\eta$"</span><span class="p">},</span>
+</span><span id="__span-9-16"><a id="__codelineno-9-16" name="__codelineno-9-16" href="#__codelineno-9-16"></a>    <span class="p">{</span><span class="s2">"y"</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">ones_like</span><span class="p">(</span><span class="n">x_plot</span><span class="p">),</span> <span class="s2">"ylabel"</span><span class="p">:</span> <span class="sa">r</span><span class="s2">"$\psi$"</span><span class="p">,</span> <span class="s2">"title"</span><span class="p">:</span> <span class="sa">r</span><span class="s2">"$\psi$ vs. $\eta$"</span><span class="p">},</span>
+</span><span id="__span-9-17"><a id="__codelineno-9-17" name="__codelineno-9-17" href="#__codelineno-9-17"></a>    <span class="p">{</span><span class="s2">"y"</span><span class="p">:</span> <span class="n">sigq_region2</span><span class="p">,</span> <span class="s2">"ylabel"</span><span class="p">:</span> <span class="sa">r</span><span class="s2">"$\sigma^q$"</span><span class="p">,</span> <span class="s2">"title"</span><span class="p">:</span> <span class="sa">r</span><span class="s2">"$\sigma^q$ vs. $\eta$"</span><span class="p">},</span>
+</span><span id="__span-9-18"><a id="__codelineno-9-18" name="__codelineno-9-18" href="#__codelineno-9-18"></a>    <span class="p">{</span><span class="s2">"y"</span><span class="p">:</span> <span class="n">esige_region2</span><span class="p">,</span> <span class="s2">"ylabel"</span><span class="p">:</span> <span class="sa">r</span><span class="s2">"$\eta\sigma^{\eta}$"</span><span class="p">,</span> <span class="s2">"title"</span><span class="p">:</span> <span class="sa">r</span><span class="s2">"$\eta\sigma^{\eta}$ vs. $\eta$"</span><span class="p">},</span>
+</span><span id="__span-9-19"><a id="__codelineno-9-19" name="__codelineno-9-19" href="#__codelineno-9-19"></a>    <span class="p">{</span><span class="s2">"y"</span><span class="p">:</span> <span class="n">emue_region2</span><span class="p">,</span> <span class="s2">"ylabel"</span><span class="p">:</span> <span class="sa">r</span><span class="s2">"$\eta\mu^{\eta}$"</span><span class="p">,</span> <span class="s2">"title"</span><span class="p">:</span> <span class="sa">r</span><span class="s2">"$\eta\mu^{\eta}$ vs. $\eta$"</span><span class="p">},</span>
+</span><span id="__span-9-20"><a id="__codelineno-9-20" name="__codelineno-9-20" href="#__codelineno-9-20"></a>    <span class="p">{</span><span class="s2">"y"</span><span class="p">:</span> <span class="n">er_region2</span><span class="p">,</span> <span class="s2">"ylabel"</span><span class="p">:</span> <span class="sa">r</span><span class="s2">"$E[dr_t^k-dr_t]/dt$"</span><span class="p">,</span> <span class="s2">"title"</span><span class="p">:</span> <span class="sa">r</span><span class="s2">"$E[dr_t^k-dr_t]/dt$ vs. $\eta$"</span><span class="p">},</span>
 </span><span id="__span-9-21"><a id="__codelineno-9-21" name="__codelineno-9-21" href="#__codelineno-9-21"></a><span class="p">]</span>
 </span><span id="__span-9-22"><a id="__codelineno-9-22" name="__codelineno-9-22" href="#__codelineno-9-22"></a>
 </span><span id="__span-9-23"><a id="__codelineno-9-23" name="__codelineno-9-23" href="#__codelineno-9-23"></a><span class="n">fig</span><span class="p">,</span> <span class="n">ax</span> <span class="o">=</span> <span class="n">plt</span><span class="o">.</span><span class="n">subplots</span><span class="p">(</span><span class="mi">2</span><span class="p">,</span> <span class="mi">3</span><span class="p">,</span> <span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mi">18</span><span class="p">,</span> <span class="mi">12</span><span class="p">))</span>
@@ -1843,10 +1804,10 @@ q(1)=-\kappa \rho + \sqrt{\kappa^2 \rho^2+1+2 a \kappa}\\
 </span><span id="__span-9-25"><a id="__codelineno-9-25" name="__codelineno-9-25" href="#__codelineno-9-25"></a>    <span class="n">row</span> <span class="o">=</span> <span class="n">i</span> <span class="o">//</span> <span class="mi">3</span>
 </span><span id="__span-9-26"><a id="__codelineno-9-26" name="__codelineno-9-26" href="#__codelineno-9-26"></a>    <span class="n">col</span> <span class="o">=</span> <span class="n">i</span> <span class="o">%</span> <span class="mi">3</span>
 </span><span id="__span-9-27"><a id="__codelineno-9-27" name="__codelineno-9-27" href="#__codelineno-9-27"></a>    <span class="n">curr_ax</span> <span class="o">=</span> <span class="n">ax</span><span class="p">[</span><span class="n">row</span><span class="p">,</span> <span class="n">col</span><span class="p">]</span>
-</span><span id="__span-9-28"><a id="__codelineno-9-28" name="__codelineno-9-28" href="#__codelineno-9-28"></a>    <span class="n">curr_ax</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">x_plot</span><span class="p">,</span> <span class="n">plot_arg</span><span class="p">[</span><span class="s2">&quot;y&quot;</span><span class="p">])</span>
+</span><span id="__span-9-28"><a id="__codelineno-9-28" name="__codelineno-9-28" href="#__codelineno-9-28"></a>    <span class="n">curr_ax</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">x_plot</span><span class="p">,</span> <span class="n">plot_arg</span><span class="p">[</span><span class="s2">"y"</span><span class="p">])</span>
 </span><span id="__span-9-29"><a id="__codelineno-9-29" name="__codelineno-9-29" href="#__codelineno-9-29"></a>    <span class="n">curr_ax</span><span class="o">.</span><span class="n">set_xlabel</span><span class="p">(</span><span class="n">xlabel</span><span class="p">)</span>
-</span><span id="__span-9-30"><a id="__codelineno-9-30" name="__codelineno-9-30" href="#__codelineno-9-30"></a>    <span class="n">curr_ax</span><span class="o">.</span><span class="n">set_ylabel</span><span class="p">(</span><span class="n">plot_arg</span><span class="p">[</span><span class="s2">&quot;ylabel&quot;</span><span class="p">])</span>
-</span><span id="__span-9-31"><a id="__codelineno-9-31" name="__codelineno-9-31" href="#__codelineno-9-31"></a>    <span class="n">curr_ax</span><span class="o">.</span><span class="n">set_title</span><span class="p">(</span><span class="n">plot_arg</span><span class="p">[</span><span class="s2">&quot;title&quot;</span><span class="p">])</span>
+</span><span id="__span-9-30"><a id="__codelineno-9-30" name="__codelineno-9-30" href="#__codelineno-9-30"></a>    <span class="n">curr_ax</span><span class="o">.</span><span class="n">set_ylabel</span><span class="p">(</span><span class="n">plot_arg</span><span class="p">[</span><span class="s2">"ylabel"</span><span class="p">])</span>
+</span><span id="__span-9-31"><a id="__codelineno-9-31" name="__codelineno-9-31" href="#__codelineno-9-31"></a>    <span class="n">curr_ax</span><span class="o">.</span><span class="n">set_title</span><span class="p">(</span><span class="n">plot_arg</span><span class="p">[</span><span class="s2">"title"</span><span class="p">])</span>
 </span><span id="__span-9-32"><a id="__codelineno-9-32" name="__codelineno-9-32" href="#__codelineno-9-32"></a><span class="n">plt</span><span class="o">.</span><span class="n">tight_layout</span><span class="p">()</span>
 </span><span id="__span-9-33"><a id="__codelineno-9-33" name="__codelineno-9-33" href="#__codelineno-9-33"></a><span class="n">plt</span><span class="o">.</span><span class="n">show</span><span class="p">()</span>
 </span></code></pre></div></p>
@@ -1863,14 +1824,14 @@ q(1)=-\kappa \rho + \sqrt{\kappa^2 \rho^2+1+2 a \kappa}\\
 </span><span id="__span-10-8"><a id="__codelineno-10-8" name="__codelineno-10-8" href="#__codelineno-10-8"></a><span class="n">emue_nn</span> <span class="o">=</span> <span class="n">emue_region1</span> <span class="o">*</span> <span class="n">index_unconstrain</span> <span class="o">+</span> <span class="n">emue_region2</span> <span class="o">*</span> <span class="n">index_constrain</span>
 </span><span id="__span-10-9"><a id="__codelineno-10-9" name="__codelineno-10-9" href="#__codelineno-10-9"></a><span class="n">er_nn</span> <span class="o">=</span> <span class="n">er_region1</span> <span class="o">*</span> <span class="n">index_unconstrain</span> <span class="o">+</span> <span class="n">er_region2</span> <span class="o">*</span> <span class="n">index_constrain</span>
 </span><span id="__span-10-10"><a id="__codelineno-10-10" name="__codelineno-10-10" href="#__codelineno-10-10"></a>
-</span><span id="__span-10-11"><a id="__codelineno-10-11" name="__codelineno-10-11" href="#__codelineno-10-11"></a><span class="n">xlabel</span> <span class="o">=</span> <span class="s2">&quot;$\eta$&quot;</span>
+</span><span id="__span-10-11"><a id="__codelineno-10-11" name="__codelineno-10-11" href="#__codelineno-10-11"></a><span class="n">xlabel</span> <span class="o">=</span> <span class="s2">"$\eta$"</span>
 </span><span id="__span-10-12"><a id="__codelineno-10-12" name="__codelineno-10-12" href="#__codelineno-10-12"></a><span class="n">plot_args</span> <span class="o">=</span> <span class="p">[</span>
-</span><span id="__span-10-13"><a id="__codelineno-10-13" name="__codelineno-10-13" href="#__codelineno-10-13"></a>    <span class="p">{</span><span class="s2">&quot;y&quot;</span><span class="p">:</span> <span class="n">q_nn</span><span class="p">,</span> <span class="s2">&quot;ylabel&quot;</span><span class="p">:</span> <span class="sa">r</span><span class="s2">&quot;$q$&quot;</span><span class="p">,</span> <span class="s2">&quot;title&quot;</span><span class="p">:</span> <span class="sa">r</span><span class="s2">&quot;$q$ vs. $\eta$&quot;</span><span class="p">},</span>
-</span><span id="__span-10-14"><a id="__codelineno-10-14" name="__codelineno-10-14" href="#__codelineno-10-14"></a>    <span class="p">{</span><span class="s2">&quot;y&quot;</span><span class="p">:</span> <span class="n">psi_nn</span><span class="p">,</span> <span class="s2">&quot;ylabel&quot;</span><span class="p">:</span> <span class="sa">r</span><span class="s2">&quot;$\psi$&quot;</span><span class="p">,</span> <span class="s2">&quot;title&quot;</span><span class="p">:</span> <span class="sa">r</span><span class="s2">&quot;$\psi$ vs. $\eta$&quot;</span><span class="p">},</span>
-</span><span id="__span-10-15"><a id="__codelineno-10-15" name="__codelineno-10-15" href="#__codelineno-10-15"></a>    <span class="p">{</span><span class="s2">&quot;y&quot;</span><span class="p">:</span> <span class="n">sigq_nn</span><span class="p">,</span> <span class="s2">&quot;ylabel&quot;</span><span class="p">:</span> <span class="sa">r</span><span class="s2">&quot;$\sigma^q$&quot;</span><span class="p">,</span> <span class="s2">&quot;title&quot;</span><span class="p">:</span> <span class="sa">r</span><span class="s2">&quot;$\sigma^q$ vs. $\eta$&quot;</span><span class="p">},</span>
-</span><span id="__span-10-16"><a id="__codelineno-10-16" name="__codelineno-10-16" href="#__codelineno-10-16"></a>    <span class="p">{</span><span class="s2">&quot;y&quot;</span><span class="p">:</span> <span class="n">esig_nn</span><span class="p">,</span> <span class="s2">&quot;ylabel&quot;</span><span class="p">:</span> <span class="sa">r</span><span class="s2">&quot;$\eta\sigma^{\eta}$&quot;</span><span class="p">,</span> <span class="s2">&quot;title&quot;</span><span class="p">:</span> <span class="sa">r</span><span class="s2">&quot;$\eta\sigma^{\eta}$ vs. $\eta$&quot;</span><span class="p">},</span>
-</span><span id="__span-10-17"><a id="__codelineno-10-17" name="__codelineno-10-17" href="#__codelineno-10-17"></a>    <span class="p">{</span><span class="s2">&quot;y&quot;</span><span class="p">:</span> <span class="n">emue_nn</span><span class="p">,</span> <span class="s2">&quot;ylabel&quot;</span><span class="p">:</span> <span class="sa">r</span><span class="s2">&quot;$\eta\mu^{\eta}$&quot;</span><span class="p">,</span> <span class="s2">&quot;title&quot;</span><span class="p">:</span> <span class="sa">r</span><span class="s2">&quot;$\eta\mu^{\eta}$ vs. $\eta$&quot;</span><span class="p">},</span>
-</span><span id="__span-10-18"><a id="__codelineno-10-18" name="__codelineno-10-18" href="#__codelineno-10-18"></a>    <span class="p">{</span><span class="s2">&quot;y&quot;</span><span class="p">:</span> <span class="n">er_nn</span><span class="p">,</span> <span class="s2">&quot;ylabel&quot;</span><span class="p">:</span> <span class="sa">r</span><span class="s2">&quot;$E[dr_t^k-dr_t]/dt$&quot;</span><span class="p">,</span> <span class="s2">&quot;title&quot;</span><span class="p">:</span> <span class="sa">r</span><span class="s2">&quot;$E[dr_t^k-dr_t]/dt$ vs. $\eta$&quot;</span><span class="p">},</span>
+</span><span id="__span-10-13"><a id="__codelineno-10-13" name="__codelineno-10-13" href="#__codelineno-10-13"></a>    <span class="p">{</span><span class="s2">"y"</span><span class="p">:</span> <span class="n">q_nn</span><span class="p">,</span> <span class="s2">"ylabel"</span><span class="p">:</span> <span class="sa">r</span><span class="s2">"$q$"</span><span class="p">,</span> <span class="s2">"title"</span><span class="p">:</span> <span class="sa">r</span><span class="s2">"$q$ vs. $\eta$"</span><span class="p">},</span>
+</span><span id="__span-10-14"><a id="__codelineno-10-14" name="__codelineno-10-14" href="#__codelineno-10-14"></a>    <span class="p">{</span><span class="s2">"y"</span><span class="p">:</span> <span class="n">psi_nn</span><span class="p">,</span> <span class="s2">"ylabel"</span><span class="p">:</span> <span class="sa">r</span><span class="s2">"$\psi$"</span><span class="p">,</span> <span class="s2">"title"</span><span class="p">:</span> <span class="sa">r</span><span class="s2">"$\psi$ vs. $\eta$"</span><span class="p">},</span>
+</span><span id="__span-10-15"><a id="__codelineno-10-15" name="__codelineno-10-15" href="#__codelineno-10-15"></a>    <span class="p">{</span><span class="s2">"y"</span><span class="p">:</span> <span class="n">sigq_nn</span><span class="p">,</span> <span class="s2">"ylabel"</span><span class="p">:</span> <span class="sa">r</span><span class="s2">"$\sigma^q$"</span><span class="p">,</span> <span class="s2">"title"</span><span class="p">:</span> <span class="sa">r</span><span class="s2">"$\sigma^q$ vs. $\eta$"</span><span class="p">},</span>
+</span><span id="__span-10-16"><a id="__codelineno-10-16" name="__codelineno-10-16" href="#__codelineno-10-16"></a>    <span class="p">{</span><span class="s2">"y"</span><span class="p">:</span> <span class="n">esig_nn</span><span class="p">,</span> <span class="s2">"ylabel"</span><span class="p">:</span> <span class="sa">r</span><span class="s2">"$\eta\sigma^{\eta}$"</span><span class="p">,</span> <span class="s2">"title"</span><span class="p">:</span> <span class="sa">r</span><span class="s2">"$\eta\sigma^{\eta}$ vs. $\eta$"</span><span class="p">},</span>
+</span><span id="__span-10-17"><a id="__codelineno-10-17" name="__codelineno-10-17" href="#__codelineno-10-17"></a>    <span class="p">{</span><span class="s2">"y"</span><span class="p">:</span> <span class="n">emue_nn</span><span class="p">,</span> <span class="s2">"ylabel"</span><span class="p">:</span> <span class="sa">r</span><span class="s2">"$\eta\mu^{\eta}$"</span><span class="p">,</span> <span class="s2">"title"</span><span class="p">:</span> <span class="sa">r</span><span class="s2">"$\eta\mu^{\eta}$ vs. $\eta$"</span><span class="p">},</span>
+</span><span id="__span-10-18"><a id="__codelineno-10-18" name="__codelineno-10-18" href="#__codelineno-10-18"></a>    <span class="p">{</span><span class="s2">"y"</span><span class="p">:</span> <span class="n">er_nn</span><span class="p">,</span> <span class="s2">"ylabel"</span><span class="p">:</span> <span class="sa">r</span><span class="s2">"$E[dr_t^k-dr_t]/dt$"</span><span class="p">,</span> <span class="s2">"title"</span><span class="p">:</span> <span class="sa">r</span><span class="s2">"$E[dr_t^k-dr_t]/dt$ vs. $\eta$"</span><span class="p">},</span>
 </span><span id="__span-10-19"><a id="__codelineno-10-19" name="__codelineno-10-19" href="#__codelineno-10-19"></a><span class="p">]</span>
 </span><span id="__span-10-20"><a id="__codelineno-10-20" name="__codelineno-10-20" href="#__codelineno-10-20"></a>
 </span><span id="__span-10-21"><a id="__codelineno-10-21" name="__codelineno-10-21" href="#__codelineno-10-21"></a><span class="n">fig</span><span class="p">,</span> <span class="n">ax</span> <span class="o">=</span> <span class="n">plt</span><span class="o">.</span><span class="n">subplots</span><span class="p">(</span><span class="mi">2</span><span class="p">,</span> <span class="mi">3</span><span class="p">,</span> <span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mi">18</span><span class="p">,</span> <span class="mi">12</span><span class="p">))</span>
@@ -1878,10 +1839,10 @@ q(1)=-\kappa \rho + \sqrt{\kappa^2 \rho^2+1+2 a \kappa}\\
 </span><span id="__span-10-23"><a id="__codelineno-10-23" name="__codelineno-10-23" href="#__codelineno-10-23"></a>    <span class="n">row</span> <span class="o">=</span> <span class="n">i</span> <span class="o">//</span> <span class="mi">3</span>
 </span><span id="__span-10-24"><a id="__codelineno-10-24" name="__codelineno-10-24" href="#__codelineno-10-24"></a>    <span class="n">col</span> <span class="o">=</span> <span class="n">i</span> <span class="o">%</span> <span class="mi">3</span>
 </span><span id="__span-10-25"><a id="__codelineno-10-25" name="__codelineno-10-25" href="#__codelineno-10-25"></a>    <span class="n">curr_ax</span> <span class="o">=</span> <span class="n">ax</span><span class="p">[</span><span class="n">row</span><span class="p">,</span> <span class="n">col</span><span class="p">]</span>
-</span><span id="__span-10-26"><a id="__codelineno-10-26" name="__codelineno-10-26" href="#__codelineno-10-26"></a>    <span class="n">curr_ax</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">x_plot</span><span class="p">,</span> <span class="n">plot_arg</span><span class="p">[</span><span class="s2">&quot;y&quot;</span><span class="p">])</span>
+</span><span id="__span-10-26"><a id="__codelineno-10-26" name="__codelineno-10-26" href="#__codelineno-10-26"></a>    <span class="n">curr_ax</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">x_plot</span><span class="p">,</span> <span class="n">plot_arg</span><span class="p">[</span><span class="s2">"y"</span><span class="p">])</span>
 </span><span id="__span-10-27"><a id="__codelineno-10-27" name="__codelineno-10-27" href="#__codelineno-10-27"></a>    <span class="n">curr_ax</span><span class="o">.</span><span class="n">set_xlabel</span><span class="p">(</span><span class="n">xlabel</span><span class="p">)</span>
-</span><span id="__span-10-28"><a id="__codelineno-10-28" name="__codelineno-10-28" href="#__codelineno-10-28"></a>    <span class="n">curr_ax</span><span class="o">.</span><span class="n">set_ylabel</span><span class="p">(</span><span class="n">plot_arg</span><span class="p">[</span><span class="s2">&quot;ylabel&quot;</span><span class="p">])</span>
-</span><span id="__span-10-29"><a id="__codelineno-10-29" name="__codelineno-10-29" href="#__codelineno-10-29"></a>    <span class="n">curr_ax</span><span class="o">.</span><span class="n">set_title</span><span class="p">(</span><span class="n">plot_arg</span><span class="p">[</span><span class="s2">&quot;title&quot;</span><span class="p">])</span>
+</span><span id="__span-10-28"><a id="__codelineno-10-28" name="__codelineno-10-28" href="#__codelineno-10-28"></a>    <span class="n">curr_ax</span><span class="o">.</span><span class="n">set_ylabel</span><span class="p">(</span><span class="n">plot_arg</span><span class="p">[</span><span class="s2">"ylabel"</span><span class="p">])</span>
+</span><span id="__span-10-29"><a id="__codelineno-10-29" name="__codelineno-10-29" href="#__codelineno-10-29"></a>    <span class="n">curr_ax</span><span class="o">.</span><span class="n">set_title</span><span class="p">(</span><span class="n">plot_arg</span><span class="p">[</span><span class="s2">"title"</span><span class="p">])</span>
 </span><span id="__span-10-30"><a id="__codelineno-10-30" name="__codelineno-10-30" href="#__codelineno-10-30"></a><span class="n">plt</span><span class="o">.</span><span class="n">tight_layout</span><span class="p">()</span>
 </span><span id="__span-10-31"><a id="__codelineno-10-31" name="__codelineno-10-31" href="#__codelineno-10-31"></a><span class="n">plt</span><span class="o">.</span><span class="n">show</span><span class="p">()</span>
 </span></code></pre></div></p>
@@ -1895,6 +1856,8 @@ q(1)=-\kappa \rho + \sqrt{\kappa^2 \rho^2+1+2 a \kappa}\\
 </li>
 </ol>
 </div>
+
+
 
 
 
@@ -1935,8 +1898,8 @@ q(1)=-\kappa \rho + \sqrt{\kappa^2 \rho^2+1+2 a \kappa}\\
   
   
     Made with
-    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
-      Material for MkDocs
+    <a href="https://zensical.org/" target="_blank" rel="noopener">
+      Zensical
     </a>
   
 </div>
@@ -1946,7 +1909,7 @@ q(1)=-\kappa \rho + \sqrt{\kappa^2 \rho^2+1+2 a \kappa}\\
 </footer>
       
     </div>
-    <div class="md-dialog" data-md-component="dialog">
+    <div class="md-dialog" data-md-component="dialog" role="status" aria-atomic="true">
       <div class="md-dialog__inner md-typeset"></div>
     </div>
     
@@ -1954,10 +1917,15 @@ q(1)=-\kappa \rho + \sqrt{\kappa^2 \rho^2+1+2 a \kappa}\\
     
       
       
-      <script id="__config" type="application/json">{"annotate": null, "base": "../../..", "features": ["navigation.instant", "navigation.sections", "navigation.tabs", "navigation.top", "content.code.copy"], "search": "../../../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+      
+      
+        
+        
+      <script id="__config" type="application/json">{"annotate":null,"base":"../../..","features":["navigation.instant","navigation.sections","navigation.tabs","navigation.top","content.code.copy"],"redirect":null,"search":"../../../assets/javascripts/workers/search.719e0d91.min.js","tags":null,"translations":{"clipboard.copied":"Copied to clipboard","clipboard.copy":"Copy to clipboard","clipboard.error":"Could not copy to clipboard","search.result.more.one":"1 more on this page","search.result.more.other":"# more on this page","search.result.none":"No matching documents","search.result.one":"1 matching document","search.result.other":"# matching documents","search.result.placeholder":"Type to start searching","search.result.term.missing":"Missing","select.version":"Select version"},"version":null}</script>
     
     
-      <script src="../../../assets/javascripts/bundle.d7400e89.min.js"></script>
+      <script src="../../../assets/javascripts/bundle.ef37db6d.min.js"></script>
+      
       
         <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
       
